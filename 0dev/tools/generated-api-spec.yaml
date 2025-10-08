@@ -1,0 +1,1215 @@
+openapi: 3.0.3
+info:
+  title: Energy Trading API
+  version: 1.0.0
+  description: API for managing energy trades, traders, trade prices, trade dates, and business units.
+servers:
+  - url: https://api.example.corp/mw/v1
+security:
+  - ApiKeyAuth: []
+  - OAuth2: []
+paths:
+  /traders:
+    get:
+      summary: List traders
+      description: Retrieve a paginated list of traders with optional filters.
+      operationId: listTraders
+      parameters:
+        - in: query
+          name: page
+          schema:
+            type: integer
+            minimum: 1
+            default: 1
+          description: Page number for pagination.
+        - in: query
+          name: pageSize
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 20
+          description: Number of items per page.
+        - in: query
+          name: name
+          schema:
+            type: string
+          description: Filter by trader name (partial match).
+        - in: query
+          name: businessUnitId
+          schema:
+            type: string
+          description: Filter by business unit ID.
+      responses:
+        '200':
+          description: List of traders.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TraderListResponse'
+              examples:
+                example:
+                  value:
+                    totalCount: 2
+                    page: 1
+                    pageSize: 20
+                    items:
+                      - traderId: "trd001"
+                        name: "Alice Energy"
+                        email: "alice@energy.com"
+                        businessUnitId: "bu001"
+                      - traderId: "trd002"
+                        name: "Bob Power"
+                        email: "bob@power.com"
+                        businessUnitId: "bu002"
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '422':
+          $ref: '#/components/responses/ValidationError'
+    post:
+      summary: Create trader
+      description: Create a new trader.
+      operationId: createTrader
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TraderCreate'
+            examples:
+              example:
+                value:
+                  name: "Alice Energy"
+                  email: "alice@energy.com"
+                  businessUnitId: "bu001"
+      responses:
+        '201':
+          description: Trader created.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Trader'
+              examples:
+                example:
+                  value:
+                    traderId: "trd003"
+                    name: "Alice Energy"
+                    email: "alice@energy.com"
+                    businessUnitId: "bu001"
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '422':
+          $ref: '#/components/responses/ValidationError'
+  /traders/{traderId}:
+    get:
+      summary: Get trader
+      description: Retrieve a trader by ID.
+      operationId: getTrader
+      parameters:
+        - in: path
+          name: traderId
+          required: true
+          schema:
+            type: string
+          description: Trader ID.
+      responses:
+        '200':
+          description: Trader details.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Trader'
+              examples:
+                example:
+                  value:
+                    traderId: "trd001"
+                    name: "Alice Energy"
+                    email: "alice@energy.com"
+                    businessUnitId: "bu001"
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+    put:
+      summary: Update trader
+      description: Update an existing trader.
+      operationId: updateTrader
+      parameters:
+        - in: path
+          name: traderId
+          required: true
+          schema:
+            type: string
+          description: Trader ID.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TraderUpdate'
+            examples:
+              example:
+                value:
+                  name: "Alice Energy Updated"
+                  email: "alice.updated@energy.com"
+                  businessUnitId: "bu001"
+      responses:
+        '200':
+          description: Trader updated.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Trader'
+              examples:
+                example:
+                  value:
+                    traderId: "trd001"
+                    name: "Alice Energy Updated"
+                    email: "alice.updated@energy.com"
+                    businessUnitId: "bu001"
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/ValidationError'
+    delete:
+      summary: Delete trader
+      description: Delete a trader by ID.
+      operationId: deleteTrader
+      parameters:
+        - in: path
+          name: traderId
+          required: true
+          schema:
+            type: string
+          description: Trader ID.
+      responses:
+        '204':
+          description: Trader deleted.
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+  /trade-prices:
+    get:
+      summary: List trade prices
+      description: Retrieve a paginated list of trade prices with optional filters.
+      operationId: listTradePrices
+      parameters:
+        - in: query
+          name: page
+          schema:
+            type: integer
+            minimum: 1
+            default: 1
+          description: Page number for pagination.
+        - in: query
+          name: pageSize
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 20
+          description: Number of items per page.
+        - in: query
+          name: minPrice
+          schema:
+            type: number
+            format: float
+          description: Filter by minimum price.
+        - in: query
+          name: maxPrice
+          schema:
+            type: number
+            format: float
+          description: Filter by maximum price.
+        - in: query
+          name: tradeDate
+          schema:
+            type: string
+            format: date
+            example: 2025-01-01
+            pattern: ^[0-9]{4}-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12][0-9]|3[01])$
+            minLength: 10
+            maxLength: 10
+            x-42c-format: o:date          description: Filter by trade date.
+      responses:
+        '200':
+          description: List of trade prices.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TradePriceListResponse'
+              examples:
+                example:
+                  value:
+                    totalCount: 1
+                    page: 1
+                    pageSize: 20
+                    items:
+                      - tradePriceId: "tp001"
+                        price: 50.25
+                        currency: "USD"
+                        tradeDate: "2024-06-01"
+                        traderId: "trd001"
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '422':
+          $ref: '#/components/responses/ValidationError'
+    post:
+      summary: Create trade price
+      description: Create a new trade price.
+      operationId: createTradePrice
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TradePriceCreate'
+            examples:
+              example:
+                value:
+                  price: 50.25
+                  currency: "USD"
+                  tradeDate: "2024-06-01"
+                  traderId: "trd001"
+      responses:
+        '201':
+          description: Trade price created.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TradePrice'
+              examples:
+                example:
+                  value:
+                    tradePriceId: "tp002"
+                    price: 50.25
+                    currency: "USD"
+                    tradeDate: "2024-06-01"
+                    traderId: "trd001"
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '422':
+          $ref: '#/components/responses/ValidationError'
+  /trade-prices/{tradePriceId}:
+    get:
+      summary: Get trade price
+      description: Retrieve a trade price by ID.
+      operationId: getTradePrice
+      parameters:
+        - in: path
+          name: tradePriceId
+          required: true
+          schema:
+            type: string
+          description: Trade price ID.
+      responses:
+        '200':
+          description: Trade price details.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TradePrice'
+              examples:
+                example:
+                  value:
+                    tradePriceId: "tp001"
+                    price: 50.25
+                    currency: "USD"
+                    tradeDate: "2024-06-01"
+                    traderId: "trd001"
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+    put:
+      summary: Update trade price
+      description: Update an existing trade price.
+      operationId: updateTradePrice
+      parameters:
+        - in: path
+          name: tradePriceId
+          required: true
+          schema:
+            type: string
+          description: Trade price ID.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TradePriceUpdate'
+            examples:
+              example:
+                value:
+                  price: 52.00
+                  currency: "USD"
+                  tradeDate: "2024-06-02"
+                  traderId: "trd001"
+      responses:
+        '200':
+          description: Trade price updated.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TradePrice'
+              examples:
+                example:
+                  value:
+                    tradePriceId: "tp001"
+                    price: 52.00
+                    currency: "USD"
+                    tradeDate: "2024-06-02"
+                    traderId: "trd001"
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/ValidationError'
+    delete:
+      summary: Delete trade price
+      description: Delete a trade price by ID.
+      operationId: deleteTradePrice
+      parameters:
+        - in: path
+          name: tradePriceId
+          required: true
+          schema:
+            type: string
+          description: Trade price ID.
+      responses:
+        '204':
+          description: Trade price deleted.
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+  /trade-dates:
+    get:
+      summary: List trade dates
+      description: Retrieve a paginated list of trade dates with optional filters.
+      operationId: listTradeDates
+      parameters:
+        - in: query
+          name: page
+          schema:
+            type: integer
+            minimum: 1
+            default: 1
+          description: Page number for pagination.
+        - in: query
+          name: pageSize
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 20
+          description: Number of items per page.
+        - in: query
+          name: date
+          schema:
+            type: string
+            format: date
+            example: 2025-01-01
+            pattern: ^[0-9]{4}-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12][0-9]|3[01])$
+            minLength: 10
+            maxLength: 10
+            x-42c-format: o:date          description: Filter by trade date.
+      responses:
+        '200':
+          description: List of trade dates.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TradeDateListResponse'
+              examples:
+                example:
+                  value:
+                    totalCount: 1
+                    page: 1
+                    pageSize: 20
+                    items:
+                      - tradeDateId: "td001"
+                        date: "2024-06-01"
+                        status: "Pending"
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '422':
+          $ref: '#/components/responses/ValidationError'
+    post:
+      summary: Create trade date
+      description: Create a new trade date.
+      operationId: createTradeDate
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TradeDateCreate'
+            examples:
+              example:
+                value:
+                  date: "2024-06-01"
+                  status: "Pending"
+      responses:
+        '201':
+          description: Trade date created.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TradeDate'
+              examples:
+                example:
+                  value:
+                    tradeDateId: "td002"
+                    date: "2024-06-01"
+                    status: "Pending"
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '422':
+          $ref: '#/components/responses/ValidationError'
+  /trade-dates/{tradeDateId}:
+    get:
+      summary: Get trade date
+      description: Retrieve a trade date by ID.
+      operationId: getTradeDate
+      parameters:
+        - in: path
+          name: tradeDateId
+          required: true
+          schema:
+            type: string
+          description: Trade date ID.
+      responses:
+        '200':
+          description: Trade date details.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TradeDate'
+              examples:
+                example:
+                  value:
+                    tradeDateId: "td001"
+                    date: "2024-06-01"
+                    status: "Pending"
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+    put:
+      summary: Update trade date
+      description: Update an existing trade date.
+      operationId: updateTradeDate
+      parameters:
+        - in: path
+          name: tradeDateId
+          required: true
+          schema:
+            type: string
+          description: Trade date ID.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TradeDateUpdate'
+            examples:
+              example:
+                value:
+                  date: "2024-06-02"
+                  status: "Approved"
+      responses:
+        '200':
+          description: Trade date updated.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TradeDate'
+              examples:
+                example:
+                  value:
+                    tradeDateId: "td001"
+                    date: "2024-06-02"
+                    status: "Approved"
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/ValidationError'
+    delete:
+      summary: Delete trade date
+      description: Delete a trade date by ID.
+      operationId: deleteTradeDate
+      parameters:
+        - in: path
+          name: tradeDateId
+          required: true
+          schema:
+            type: string
+          description: Trade date ID.
+      responses:
+        '204':
+          description: Trade date deleted.
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+  /trade-dates/{tradeDateId}/approve:
+    post:
+      summary: Approve trade date
+      description: Approve a trade date.
+      operationId: approveTradeDate
+      parameters:
+        - in: path
+          name: tradeDateId
+          required: true
+          schema:
+            type: string
+          description: Trade date ID.
+      responses:
+        '200':
+          description: Trade date approved.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TradeDate'
+              examples:
+                example:
+                  value:
+                    tradeDateId: "td001"
+                    date: "2024-06-01"
+                    status: "Approved"
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/ValidationError'
+  /trade-dates/{tradeDateId}/cancel:
+    post:
+      summary: Cancel trade date
+      description: Cancel a trade date.
+      operationId: cancelTradeDate
+      parameters:
+        - in: path
+          name: tradeDateId
+          required: true
+          schema:
+            type: string
+          description: Trade date ID.
+      responses:
+        '200':
+          description: Trade date cancelled.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TradeDate'
+              examples:
+                example:
+                  value:
+                    tradeDateId: "td001"
+                    date: "2024-06-01"
+                    status: "Cancelled"
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/ValidationError'
+  /business-units:
+    get:
+      summary: List business units
+      description: Retrieve a paginated list of business units with optional filters.
+      operationId: listBusinessUnits
+      parameters:
+        - in: query
+          name: page
+          schema:
+            type: integer
+            minimum: 1
+            default: 1
+          description: Page number for pagination.
+        - in: query
+          name: pageSize
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 20
+          description: Number of items per page.
+        - in: query
+          name: name
+          schema:
+            type: string
+          description: Filter by business unit name (partial match).
+      responses:
+        '200':
+          description: List of business units.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BusinessUnitListResponse'
+              examples:
+                example:
+                  value:
+                    totalCount: 2
+                    page: 1
+                    pageSize: 20
+                    items:
+                      - businessUnitId: "bu001"
+                        name: "Trading North"
+                        description: "Northern trading desk"
+                      - businessUnitId: "bu002"
+                        name: "Trading South"
+                        description: "Southern trading desk"
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '422':
+          $ref: '#/components/responses/ValidationError'
+    post:
+      summary: Create business unit
+      description: Create a new business unit.
+      operationId: createBusinessUnit
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BusinessUnitCreate'
+            examples:
+              example:
+                value:
+                  name: "Trading North"
+                  description: "Northern trading desk"
+      responses:
+        '201':
+          description: Business unit created.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BusinessUnit'
+              examples:
+                example:
+                  value:
+                    businessUnitId: "bu003"
+                    name: "Trading North"
+                    description: "Northern trading desk"
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '422':
+          $ref: '#/components/responses/ValidationError'
+  /business-units/{businessUnitId}:
+    get:
+      summary: Get business unit
+      description: Retrieve a business unit by ID.
+      operationId: getBusinessUnit
+      parameters:
+        - in: path
+          name: businessUnitId
+          required: true
+          schema:
+            type: string
+          description: Business unit ID.
+      responses:
+        '200':
+          description: Business unit details.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BusinessUnit'
+              examples:
+                example:
+                  value:
+                    businessUnitId: "bu001"
+                    name: "Trading North"
+                    description: "Northern trading desk"
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+    put:
+      summary: Update business unit
+      description: Update an existing business unit.
+      operationId: updateBusinessUnit
+      parameters:
+        - in: path
+          name: businessUnitId
+          required: true
+          schema:
+            type: string
+          description: Business unit ID.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BusinessUnitUpdate'
+            examples:
+              example:
+                value:
+                  name: "Trading North Updated"
+                  description: "Updated northern trading desk"
+      responses:
+        '200':
+          description: Business unit updated.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BusinessUnit'
+              examples:
+                example:
+                  value:
+                    businessUnitId: "bu001"
+                    name: "Trading North Updated"
+                    description: "Updated northern trading desk"
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/ValidationError'
+    delete:
+      summary: Delete business unit
+      description: Delete a business unit by ID.
+      operationId: deleteBusinessUnit
+      parameters:
+        - in: path
+          name: businessUnitId
+          required: true
+          schema:
+            type: string
+          description: Business unit ID.
+      responses:
+        '204':
+          description: Business unit deleted.
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+components:
+  securitySchemes:
+    ApiKeyAuth:
+      type: apiKey
+      in: header
+      name: Ocp-Apim-Subscription-Key
+      description: API Key authentication using Ocp-Apim-Subscription-Key header.
+    OAuth2:
+      type: oauth2
+      flows:
+        clientCredentials:
+          tokenUrl: https://auth.example.corp/oauth2/token
+          scopes:
+            trading.read: Read access to trading data.
+            trading.write: Write access to trading data.
+  schemas:
+    Trader:
+      type: object
+      properties:
+        traderId:
+          type: string
+          description: Unique identifier for the trader.
+        name:
+          type: string
+          description: Trader's name.
+        email:
+          type: string
+          format: email
+          description: Trader's email address.
+          example: support@company.co.uk
+          pattern: ^(?:[\w\-+!#$%&'*/=?^`|{}~]+(?:\.[\w\-+!#$%&'*/=?^`|{}~]+)*)@(?:(?:[A-Za-z0-9](?:[\w\-]{0,61}[A-Za-z0-9])?)(?:\.(?:[A-Za-z0-9](?:[\w\-]{0,61}[A-Za-z0-9])?))*\.[A-Za-z]{2,})$
+          minLength: 6
+          maxLength: 320
+          x-42c-format: o:email        businessUnitId:
+          type: string
+          description: Associated business unit ID.
+      required:
+        - traderId
+        - name
+        - email
+        - businessUnitId
+      example:
+        traderId: "trd001"
+        name: "Alice Energy"
+        email: "alice@energy.com"
+        businessUnitId: "bu001"
+    TraderCreate:
+      type: object
+      properties:
+        name:
+          type: string
+          description: Trader's name.
+        email:
+          type: string
+          format: email
+          description: Trader's email address.
+          example: support@company.co.uk
+          pattern: ^(?:[\w\-+!#$%&'*/=?^`|{}~]+(?:\.[\w\-+!#$%&'*/=?^`|{}~]+)*)@(?:(?:[A-Za-z0-9](?:[\w\-]{0,61}[A-Za-z0-9])?)(?:\.(?:[A-Za-z0-9](?:[\w\-]{0,61}[A-Za-z0-9])?))*\.[A-Za-z]{2,})$
+          minLength: 6
+          maxLength: 320
+          x-42c-format: o:email        businessUnitId:
+          type: string
+          description: Associated business unit ID.
+      required:
+        - name
+        - email
+        - businessUnitId
+    TraderUpdate:
+      type: object
+      properties:
+        name:
+          type: string
+          description: Trader's name.
+        email:
+          type: string
+          format: email
+          description: Trader's email address.
+          example: support@company.co.uk
+          pattern: ^(?:[\w\-+!#$%&'*/=?^`|{}~]+(?:\.[\w\-+!#$%&'*/=?^`|{}~]+)*)@(?:(?:[A-Za-z0-9](?:[\w\-]{0,61}[A-Za-z0-9])?)(?:\.(?:[A-Za-z0-9](?:[\w\-]{0,61}[A-Za-z0-9])?))*\.[A-Za-z]{2,})$
+          minLength: 6
+          maxLength: 320
+          x-42c-format: o:email        businessUnitId:
+          type: string
+          description: Associated business unit ID.
+      required:
+        - name
+        - email
+        - businessUnitId
+    TraderListResponse:
+      type: object
+      properties:
+        totalCount:
+          type: integer
+          description: Total number of traders.
+        page:
+          type: integer
+          description: Current page number.
+        pageSize:
+          type: integer
+          description: Number of items per page.
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/Trader'
+      required:
+        - totalCount
+        - page
+        - pageSize
+        - items
+    TradePrice:
+      type: object
+      properties:
+        tradePriceId:
+          type: string
+          description: Unique identifier for the trade price.
+        price:
+          type: number
+          format: float
+          description: Price of the trade.
+        currency:
+          type: string
+          description: Currency code (ISO 4217).
+        tradeDate:
+          type: string
+          format: date
+          description: Date of the trade.
+          example: 2025-01-01
+          pattern: ^[0-9]{4}-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12][0-9]|3[01])$
+          minLength: 10
+          maxLength: 10
+          x-42c-format: o:date        traderId:
+          type: string
+          description: Associated trader ID.
+      required:
+        - tradePriceId
+        - price
+        - currency
+        - tradeDate
+        - traderId
+      example:
+        tradePriceId: "tp001"
+        price: 50.25
+        currency: "USD"
+        tradeDate: "2024-06-01"
+        traderId: "trd001"
+    TradePriceCreate:
+      type: object
+      properties:
+        price:
+          type: number
+          format: float
+          description: Price of the trade.
+        currency:
+          type: string
+          description: Currency code (ISO 4217).
+        tradeDate:
+          type: string
+          format: date
+          description: Date of the trade.
+          example: 2025-01-01
+          pattern: ^[0-9]{4}-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12][0-9]|3[01])$
+          minLength: 10
+          maxLength: 10
+          x-42c-format: o:date        traderId:
+          type: string
+          description: Associated trader ID.
+      required:
+        - price
+        - currency
+        - tradeDate
+        - traderId
+    TradePriceUpdate:
+      type: object
+      properties:
+        price:
+          type: number
+          format: float
+          description: Price of the trade.
+        currency:
+          type: string
+          description: Currency code (ISO 4217).
+        tradeDate:
+          type: string
+          format: date
+          description: Date of the trade.
+          example: 2025-01-01
+          pattern: ^[0-9]{4}-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12][0-9]|3[01])$
+          minLength: 10
+          maxLength: 10
+          x-42c-format: o:date        traderId:
+          type: string
+          description: Associated trader ID.
+      required:
+        - price
+        - currency
+        - tradeDate
+        - traderId
+    TradePriceListResponse:
+      type: object
+      properties:
+        totalCount:
+          type: integer
+          description: Total number of trade prices.
+        page:
+          type: integer
+          description: Current page number.
+        pageSize:
+          type: integer
+          description: Number of items per page.
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/TradePrice'
+      required:
+        - totalCount
+        - page
+        - pageSize
+        - items
+    TradeDate:
+      type: object
+      properties:
+        tradeDateId:
+          type: string
+          description: Unique identifier for the trade date.
+        date:
+          type: string
+          format: date
+          description: Date of the trade.
+          example: 2025-01-01
+          pattern: ^[0-9]{4}-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12][0-9]|3[01])$
+          minLength: 10
+          maxLength: 10
+          x-42c-format: o:date        status:
+          type: string
+          description: Status of the trade date.
+          enum: [Pending, Approved, Cancelled]
+      required:
+        - tradeDateId
+        - date
+        - status
+      example:
+        tradeDateId: "td001"
+        date: "2024-06-01"
+        status: "Pending"
+    TradeDateCreate:
+      type: object
+      properties:
+        date:
+          type: string
+          format: date
+          description: Date of the trade.
+          example: 2025-01-01
+          pattern: ^[0-9]{4}-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12][0-9]|3[01])$
+          minLength: 10
+          maxLength: 10
+          x-42c-format: o:date        status:
+          type: string
+          description: Status of the trade date.
+          enum: [Pending, Approved, Cancelled]
+      required:
+        - date
+        - status
+    TradeDateUpdate:
+      type: object
+      properties:
+        date:
+          type: string
+          format: date
+          description: Date of the trade.
+          example: 2025-01-01
+          pattern: ^[0-9]{4}-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12][0-9]|3[01])$
+          minLength: 10
+          maxLength: 10
+          x-42c-format: o:date        status:
+          type: string
+          description: Status of the trade date.
+          enum: [Pending, Approved, Cancelled]
+      required:
+        - date
+        - status
+    TradeDateListResponse:
+      type: object
+      properties:
+        totalCount:
+          type: integer
+          description: Total number of trade dates.
+        page:
+          type: integer
+          description: Current page number.
+        pageSize:
+          type: integer
+          description: Number of items per page.
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/TradeDate'
+      required:
+        - totalCount
+        - page
+        - pageSize
+        - items
+    BusinessUnit:
+      type: object
+      properties:
+        businessUnitId:
+          type: string
+          description: Unique identifier for the business unit.
+        name:
+          type: string
+          description: Name of the business unit.
+        description:
+          type: string
+          description: Description of the business unit.
+      required:
+        - businessUnitId
+        - name
+        - description
+      example:
+        businessUnitId: "bu001"
+        name: "Trading North"
+        description: "Northern trading desk"
+    BusinessUnitCreate:
+      type: object
+      properties:
+        name:
+          type: string
+          description: Name of the business unit.
+        description:
+          type: string
+          description: Description of the business unit.
+      required:
+        - name
+        - description
+    BusinessUnitUpdate:
+      type: object
+      properties:
+        name:
+          type: string
+          description: Name of the business unit.
+        description:
+          type: string
+          description: Description of the business unit.
+      required:
+        - name
+        - description
+    BusinessUnitListResponse:
+      type: object
+      properties:
+        totalCount:
+          type: integer
+          description: Total number of business units.
+        page:
+          type: integer
+          description: Current page number.
+        pageSize:
+          type: integer
+          description: Number of items per page.
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/BusinessUnit'
+      required:
+        - totalCount
+        - page
+        - pageSize
+        - items
+    Error:
+      type: object
+      properties:
+        code:
+          type: string
+          description: Error code.
+        message:
+          type: string
+          description: Error message.
+        details:
+          type: string
+          description: Additional error details.
+      required:
+        - code
+        - message
+      example:
+        code: "ValidationError"
+        message: "Invalid input data."
+        details: "Email is required."
+  responses:
+    Unauthorized:
+      description: Unauthorized. Authentication required.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          examples:
+            example:
+              value:
+                code: "Unauthorized"
+                message: "Authentication credentials are missing or invalid."
+                details: ""
+    NotFound:
+      description: Resource not found.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          examples:
+            example:
+              value:
+                code: "NotFound"
+                message: "Resource not found."
+                details: ""
+    ValidationError:
+      description: Validation error.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          examples:
+            example:
+              value:
+                code: "ValidationError"
+                message: "Invalid input data."
+                details: "Field 'name' is required."

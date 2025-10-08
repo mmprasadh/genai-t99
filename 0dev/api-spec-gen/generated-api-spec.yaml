@@ -1,0 +1,439 @@
+openapi: 3.0.3
+info:
+  title: Prompt Management API
+  version: 1.0.0
+  description: |
+    The Prompt Management API allows users to create, retrieve, update, and delete prompts. 
+    Prompts are text-based instructions or questions used in various applications.
+servers:
+  - url: https://api.example.com/v1
+    description: Production server
+  - url: https://sandbox.api.example.com/v1
+    description: Sandbox server
+security:
+  - ApiKeyAuth: []
+  - OAuth2: [read:prompts, write:prompts]
+tags:
+  - name: Prompts
+    description: Operations related to prompts
+paths:
+  /prompts:
+    get:
+      tags:
+        - Prompts
+      summary: List all prompts
+      description: Retrieve a paginated list of all prompts.
+      operationId: listPrompts
+      parameters:
+        - in: query
+          name: limit
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 20
+          description: Maximum number of prompts to return.
+        - in: query
+          name: offset
+          schema:
+            type: integer
+            minimum: 0
+            default: 0
+          description: Number of prompts to skip before starting to collect the result set.
+      responses:
+        '200':
+          description: A paginated list of prompts.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PromptListResponse'
+              examples:
+                example:
+                  summary: Example response
+                  value:
+                    total: 2
+                    limit: 20
+                    offset: 0
+                    prompts:
+                      - id: "prmpt_123"
+                        title: "Summarize this article"
+                        content: "Please summarize the following article in 3 sentences."
+                        createdAt: "2024-06-01T12:00:00Z"
+                        updatedAt: "2024-06-01T12:00:00Z"
+                      - id: "prmpt_456"
+                        title: "Translate to French"
+                        content: "Translate the following text to French."
+                        createdAt: "2024-06-02T09:30:00Z"
+                        updatedAt: "2024-06-02T09:30:00Z"
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '403':
+          $ref: '#/components/responses/ForbiddenError'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+      security:
+        - ApiKeyAuth: []
+        - OAuth2: [read:prompts]
+    post:
+      tags:
+        - Prompts
+      summary: Create a new prompt
+      description: Create a new prompt with a title and content.
+      operationId: createPrompt
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PromptCreateRequest'
+            examples:
+              example:
+                summary: Example request
+                value:
+                  title: "Summarize this article"
+                  content: "Please summarize the following article in 3 sentences."
+      responses:
+        '201':
+          description: Prompt created successfully.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PromptResponse'
+              examples:
+                example:
+                  summary: Example response
+                  value:
+                    id: "prmpt_123"
+                    title: "Summarize this article"
+                    content: "Please summarize the following article in 3 sentences."
+                    createdAt: "2024-06-01T12:00:00Z"
+                    updatedAt: "2024-06-01T12:00:00Z"
+        '400':
+          $ref: '#/components/responses/BadRequestError'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '403':
+          $ref: '#/components/responses/ForbiddenError'
+        '409':
+          $ref: '#/components/responses/ConflictError'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+      security:
+        - ApiKeyAuth: []
+        - OAuth2: [write:prompts]
+  /prompts/{promptId}:
+    get:
+      tags:
+        - Prompts
+      summary: Get a prompt by ID
+      description: Retrieve a single prompt by its unique identifier.
+      operationId: getPrompt
+      parameters:
+        - in: path
+          name: promptId
+          required: true
+          schema:
+            type: string
+          description: Unique identifier for the prompt.
+      responses:
+        '200':
+          description: The requested prompt.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PromptResponse'
+              examples:
+                example:
+                  summary: Example response
+                  value:
+                    id: "prmpt_123"
+                    title: "Summarize this article"
+                    content: "Please summarize the following article in 3 sentences."
+                    createdAt: "2024-06-01T12:00:00Z"
+                    updatedAt: "2024-06-01T12:00:00Z"
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '403':
+          $ref: '#/components/responses/ForbiddenError'
+        '404':
+          $ref: '#/components/responses/NotFoundError'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+      security:
+        - ApiKeyAuth: []
+        - OAuth2: [read:prompts]
+    put:
+      tags:
+        - Prompts
+      summary: Update a prompt
+      description: Update the title and/or content of an existing prompt.
+      operationId: updatePrompt
+      parameters:
+        - in: path
+          name: promptId
+          required: true
+          schema:
+            type: string
+          description: Unique identifier for the prompt.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PromptUpdateRequest'
+            examples:
+              example:
+                summary: Example request
+                value:
+                  title: "Summarize this article (updated)"
+                  content: "Summarize the article in 2 sentences."
+      responses:
+        '200':
+          description: Prompt updated successfully.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PromptResponse'
+              examples:
+                example:
+                  summary: Example response
+                  value:
+                    id: "prmpt_123"
+                    title: "Summarize this article (updated)"
+                    content: "Summarize the article in 2 sentences."
+                    createdAt: "2024-06-01T12:00:00Z"
+                    updatedAt: "2024-06-03T08:00:00Z"
+        '400':
+          $ref: '#/components/responses/BadRequestError'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '403':
+          $ref: '#/components/responses/ForbiddenError'
+        '404':
+          $ref: '#/components/responses/NotFoundError'
+        '409':
+          $ref: '#/components/responses/ConflictError'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+      security:
+        - ApiKeyAuth: []
+        - OAuth2: [write:prompts]
+    delete:
+      tags:
+        - Prompts
+      summary: Delete a prompt
+      description: Delete a prompt by its unique identifier.
+      operationId: deletePrompt
+      parameters:
+        - in: path
+          name: promptId
+          required: true
+          schema:
+            type: string
+          description: Unique identifier for the prompt.
+      responses:
+        '204':
+          description: Prompt deleted successfully. No content.
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '403':
+          $ref: '#/components/responses/ForbiddenError'
+        '404':
+          $ref: '#/components/responses/NotFoundError'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+      security:
+        - ApiKeyAuth: []
+        - OAuth2: [write:prompts]
+components:
+  securitySchemes:
+    ApiKeyAuth:
+      type: apiKey
+      in: header
+      name: X-API-Key
+      description: API Key authentication. Provide your API key in the X-API-Key header.
+    OAuth2:
+      type: oauth2
+      description: OAuth2 authentication with scopes for reading and writing prompts.
+      flows:
+        authorizationCode:
+          authorizationUrl: https://auth.example.com/oauth2/authorize
+          tokenUrl: https://auth.example.com/oauth2/token
+          scopes:
+            read:prompts: Read prompts
+            write:prompts: Create, update, and delete prompts
+  schemas:
+    Prompt:
+      type: object
+      required:
+        - id
+        - title
+        - content
+        - createdAt
+        - updatedAt
+      properties:
+        id:
+          type: string
+          description: Unique identifier for the prompt.
+          example: prmpt_123
+        title:
+          type: string
+          description: Title of the prompt.
+          example: Summarize this article
+        content:
+          type: string
+          description: The text content of the prompt.
+          example: Please summarize the following article in 3 sentences.
+        createdAt:
+          type: string
+          format: date-time
+          description: ISO 8601 timestamp when the prompt was created.
+          example: 2024-06-01T12:00:00Z
+        updatedAt:
+          type: string
+          format: date-time
+          description: ISO 8601 timestamp when the prompt was last updated.
+          example: 2024-06-01T12:00:00Z
+    PromptListResponse:
+      type: object
+      required:
+        - total
+        - limit
+        - offset
+        - prompts
+      properties:
+        total:
+          type: integer
+          description: Total number of prompts available.
+          example: 2
+        limit:
+          type: integer
+          description: Maximum number of prompts returned.
+          example: 20
+        offset:
+          type: integer
+          description: Number of prompts skipped.
+          example: 0
+        prompts:
+          type: array
+          description: List of prompts.
+          items:
+            $ref: '#/components/schemas/Prompt'
+    PromptResponse:
+      type: object
+      allOf:
+        - $ref: '#/components/schemas/Prompt'
+    PromptCreateRequest:
+      type: object
+      required:
+        - title
+        - content
+      properties:
+        title:
+          type: string
+          description: Title of the prompt.
+          example: Summarize this article
+        content:
+          type: string
+          description: The text content of the prompt.
+          example: Please summarize the following article in 3 sentences.
+    PromptUpdateRequest:
+      type: object
+      properties:
+        title:
+          type: string
+          description: Updated title of the prompt.
+          example: Summarize this article (updated)
+        content:
+          type: string
+          description: Updated text content of the prompt.
+          example: Summarize the article in 2 sentences.
+      description: Fields to update for the prompt. At least one field must be provided.
+  responses:
+    BadRequestError:
+      description: Bad request. The request was invalid or cannot be served.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          examples:
+            example:
+              summary: Example error
+              value:
+                code: 400
+                message: Invalid request body.
+    UnauthorizedError:
+      description: Unauthorized. Authentication credentials were missing or invalid.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          examples:
+            example:
+              summary: Example error
+              value:
+                code: 401
+                message: API key or OAuth2 token is missing or invalid.
+    ForbiddenError:
+      description: Forbidden. The user does not have permission to perform this action.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          examples:
+            example:
+              summary: Example error
+              value:
+                code: 403
+                message: You do not have permission to access this resource.
+    NotFoundError:
+      description: Not found. The specified resource was not found.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          examples:
+            example:
+              summary: Example error
+              value:
+                code: 404
+                message: Prompt not found.
+    ConflictError:
+      description: Conflict. The request could not be completed due to a conflict with the current state of the resource.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          examples:
+            example:
+              summary: Example error
+              value:
+                code: 409
+                message: A prompt with this title already exists.
+    InternalServerError:
+      description: Internal server error. An unexpected error occurred on the server.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          examples:
+            example:
+              summary: Example error
+              value:
+                code: 500
+                message: An unexpected error occurred. Please try again later.
+  schemas:
+    Error:
+      type: object
+      required:
+        - code
+        - message
+      properties:
+        code:
+          type: integer
+          description: HTTP status code of the error.
+          example: 400
+        message:
+          type: string
+          description: Description of the error.
+          example: Invalid request body.

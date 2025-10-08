@@ -1,0 +1,1103 @@
+{
+  "index": [
+    "/components/securitySchemes/apiKeyHeader",
+    "/components/securitySchemes/apiKeyQuery",
+    "/paths/~1BaseEAMEntities/post",
+    "/paths/~1BaseEAMEntities/post/responses",
+    "/paths/~1BaseEAMEntities/post/responses/200/content/text~1plain/example",
+    "/paths/~1BaseEAMEntities~1{eamId}/get",
+    "/paths/~1BaseEAMEntities~1{eamId}/get/responses",
+    "/paths/~1BaseEAMEntities~1{eamId}/get/responses/200/content/text~1plain/example",
+    "/paths/~1BusinessApplicationAPIs~1batch-export/get",
+    "/paths/~1BusinessApplicationAPIs~1batch-export/get/responses",
+    "/paths/~1BusinessApplicationAPIs~1history~1batch-export/get",
+    "/paths/~1BusinessApplicationAPIs~1history~1batch-export/get/parameters/1/schema/x-42c-sample",
+    "/paths/~1BusinessApplicationAPIs~1history~1batch-export/get/responses",
+    "/paths/~1BusinessApplicationAPIs~1search~1name~1{apiName}/get",
+    "/paths/~1BusinessApplicationAPIs~1search~1name~1{apiName}/get/responses",
+    "/paths/~1BusinessApplicationAPIs~1{eamId}/get",
+    "/paths/~1BusinessApplicationAPIs~1{eamId}/get/responses",
+    "/paths/~1BusinessApplicationAPIs~1{eamId}/get/responses/200/content/application~1json/example",
+    "/paths/~1BusinessApplicationAPIs~1{eamId}/get/responses/200/content/text~1json/example",
+    "/paths/~1BusinessApplicationAPIs~1{eamId}/get/responses/200/content/text~1plain/example",
+    "/paths/~1BusinessApplications~1batch-export/get",
+    "/paths/~1BusinessApplications~1batch-export/get/responses",
+    "/paths/~1BusinessApplications~1batch-export~1retired/get",
+    "/paths/~1BusinessApplications~1batch-export~1retired/get/responses",
+    "/paths/~1BusinessApplications~1batch-export~1retired/get/responses/200/content/application~1json/example",
+    "/paths/~1BusinessApplications~1batch-export~1retired/get/responses/200/content/text~1json/example",
+    "/paths/~1BusinessApplications~1history~1batch-export/get",
+    "/paths/~1BusinessApplications~1history~1batch-export/get/parameters/1/schema/x-42c-sample",
+    "/paths/~1BusinessApplications~1history~1batch-export/get/responses",
+    "/paths/~1BusinessApplications~1responsibility~1{kid}/get",
+    "/paths/~1BusinessApplications~1responsibility~1{kid}/get/responses",
+    "/paths/~1BusinessApplications~1responsibility~1{lastName}~1{firstName}/get",
+    "/paths/~1BusinessApplications~1responsibility~1{lastName}~1{firstName}/get/responses",
+    "/paths/~1BusinessApplications~1search~1LOB~1{lobDepartment}/get",
+    "/paths/~1BusinessApplications~1search~1LOB~1{lobDepartment}/get/responses",
+    "/paths/~1BusinessApplications~1search~1name~1{appName}/get",
+    "/paths/~1BusinessApplications~1search~1name~1{appName}/get/responses",
+    "/paths/~1BusinessApplications~1search~1name~1{appName}/get/responses/200/content/application~1json/example",
+    "/paths/~1BusinessApplications~1search~1name~1{appName}/get/responses/200/content/text~1json/example",
+    "/paths/~1BusinessApplications~1search~1name~1{appName}/get/responses/200/content/text~1plain/example",
+    "/paths/~1BusinessApplications~1security~1BGW~1{bgwCategorization}/get",
+    "/paths/~1BusinessApplications~1security~1BGW~1{bgwCategorization}/get/responses",
+    "/paths/~1BusinessApplications~1security~1BGW~1{bgwCategorization}~1{lobDepartment}/get",
+    "/paths/~1BusinessApplications~1security~1BGW~1{bgwCategorization}~1{lobDepartment}/get/responses",
+    "/paths/~1BusinessApplications~1security~1missing/get",
+    "/paths/~1BusinessApplications~1security~1missing/get/responses",
+    "/paths/~1BusinessApplications~1security~1missing~1{lobDepartment}/get",
+    "/paths/~1BusinessApplications~1security~1missing~1{lobDepartment}/get/responses",
+    "/paths/~1BusinessApplications~1security~1out-of-date/get",
+    "/paths/~1BusinessApplications~1security~1out-of-date/get/responses",
+    "/paths/~1BusinessApplications~1security~1out-of-date~1{lobDepartment}/get",
+    "/paths/~1BusinessApplications~1security~1out-of-date~1{lobDepartment}/get/responses",
+    "/paths/~1BusinessApplications~1security~1out-of-date~1{lobDepartment}/get/responses/200/content/application~1json/example",
+    "/paths/~1BusinessApplications~1security~1out-of-date~1{lobDepartment}/get/responses/200/content/text~1json/example",
+    "/paths/~1BusinessApplications~1security~1out-of-date~1{lobDepartment}/get/responses/200/content/text~1plain/example",
+    "/paths/~1BusinessApplications~1{eamId}/get",
+    "/paths/~1BusinessApplications~1{eamId}/get/responses",
+    "/paths/~1BusinessApplications~1{eamId}~1field~1{fieldName}/get",
+    "/paths/~1BusinessApplications~1{eamId}~1field~1{fieldName}/get/responses",
+    "/paths/~1Microservices~1batch-export/get",
+    "/paths/~1Microservices~1batch-export/get/responses",
+    "/paths/~1Microservices~1batch-export~1retired/get",
+    "/paths/~1Microservices~1batch-export~1retired/get/responses",
+    "/paths/~1Microservices~1history~1batch-export/get",
+    "/paths/~1Microservices~1history~1batch-export/get/parameters/1/schema/x-42c-sample",
+    "/paths/~1Microservices~1history~1batch-export/get/responses",
+    "/paths/~1Microservices~1history~1batch-export/get/responses/200/content/application~1json/example",
+    "/paths/~1Microservices~1history~1batch-export/get/responses/200/content/text~1json/example",
+    "/paths/~1Microservices~1history~1batch-export/get/responses/200/content/text~1plain/example",
+    "/paths/~1Microservices~1responsibility~1{kid}/get",
+    "/paths/~1Microservices~1responsibility~1{kid}/get/responses",
+    "/paths/~1Microservices~1responsibility~1{lastName}~1{firstName}/get",
+    "/paths/~1Microservices~1responsibility~1{lastName}~1{firstName}/get/responses",
+    "/paths/~1Microservices~1search~1LOB~1{LOBDepartment}/get",
+    "/paths/~1Microservices~1search~1LOB~1{LOBDepartment}/get/responses",
+    "/paths/~1Microservices~1search~1name~1{microserviceName}/get",
+    "/paths/~1Microservices~1search~1name~1{microserviceName}/get/responses",
+    "/paths/~1Microservices~1security~1BGW~1{BGWCategorization}/get",
+    "/paths/~1Microservices~1security~1BGW~1{BGWCategorization}/get/responses",
+    "/paths/~1Microservices~1security~1BGW~1{BGWCategorization}~1{LOBDepartment}/get",
+    "/paths/~1Microservices~1security~1BGW~1{BGWCategorization}~1{LOBDepartment}/get/responses",
+    "/paths/~1Microservices~1security~1missing/get",
+    "/paths/~1Microservices~1security~1missing/get/responses",
+    "/paths/~1Microservices~1security~1missing~1{LOBDepartment}/get/responses",
+    "/paths/~1Microservices~1security~1out-of-date/get/responses",
+    "/paths/~1Microservices~1security~1out-of-date/get/responses/200/content/application~1json/example",
+    "/paths/~1Microservices~1security~1out-of-date/get/responses/200/content/text~1json/example",
+    "/paths/~1Microservices~1security~1out-of-date/get/responses/200/content/text~1plain/example",
+    "/paths/~1Microservices~1security~1out-of-date~1{LOBDepartment}/get/responses",
+    "/paths/~1Microservices~1{eamId}~1field~1{fieldName}/get/responses",
+    "/paths/~1Robots~1batch-export/get/responses",
+    "/paths/~1Robots~1batch-export/get/responses/200/content/application~1json/example",
+    "/paths/~1Robots~1batch-export/get/responses/200/content/text~1json/example",
+    "/paths/~1Robots~1batch-export/get/responses/200/content/text~1plain/example",
+    "/paths/~1Robots~1history~1batch-export/get/parameters/1/schema/x-42c-sample",
+    "/paths/~1Robots~1history~1batch-export/get/responses/200/content/application~1json/example",
+    "/paths/~1Robots~1history~1batch-export/get/responses/200/content/text~1json/example",
+    "/paths/~1Robots~1history~1batch-export/get/responses/200/content/text~1plain/example",
+    "/paths/~1Robots~1responsibility~1{lastName}~1{firstName}/get/responses/200/content/application~1json/example",
+    "/paths/~1Robots~1responsibility~1{lastName}~1{firstName}/get/responses/200/content/text~1json/example",
+    "/paths/~1Robots~1responsibility~1{lastName}~1{firstName}/get/responses/200/content/text~1plain/example",
+    "/paths/~1Robots~1search~1name~1{robotName}~1business-applications/get/responses/200/content/text~1plain/example",
+    "/security/0/apiKeyHeader",
+    "/security/1/apiKeyQuery"
+  ],
+  "assessmentVersion": "3.49.0",
+  "assessmentReportVersion": "1.0.2",
+  "commit": "8829ec00e6dd7b1cda5e26335310cb87d4b84c1d-E",
+  "oasVersion": "3.0.1",
+  "apiVersion": "v7.0",
+  "fileId": "5827655f-ea70-4dab-9188-1e2a442df149",
+  "apiId": "",
+  "openapiState": "valid",
+  "executionDateTime": 1759755728,
+  "score": 84.04,
+  "valid": true,
+  "criticality": 3,
+  "issueCounter": 83,
+  "warnings": {
+    "issues": {
+      "v3-warning-example-schema-not-consistent": {
+        "description": "Example is not consistent with the underlying schema",
+        "totalIssues": 117,
+        "issues": [
+          {
+            "pointer": 100,
+            "specificDescription": "",
+            "fingerprint": "7a07df71a81033e5700ea39e377dfb0a574d5807"
+          },
+          {
+            "pointer": 98,
+            "specificDescription": "",
+            "fingerprint": "35a9fbe67037d77019346402fb8163df5d90c7ab"
+          },
+          {
+            "pointer": 99,
+            "specificDescription": "",
+            "fingerprint": "a3a4b8adaedf23e0a75eba267f1e81e2af9a14d3"
+          },
+          {
+            "pointer": 91,
+            "specificDescription": "",
+            "fingerprint": "b7024c8c94819c88ab00c73d9f57cf40088a104f"
+          },
+          {
+            "pointer": 92,
+            "specificDescription": "",
+            "fingerprint": "3019421fb05b00f30428d0c656331eb60a66a61c"
+          },
+          {
+            "pointer": 93,
+            "specificDescription": "",
+            "fingerprint": "b9bc15e01513dbd2bddccb9e9416b4f9274ab6d7"
+          },
+          {
+            "pointer": 85,
+            "specificDescription": "",
+            "fingerprint": "11c6b820b3131d74f7c1a9e116e4d02bcfd35ee2"
+          },
+          {
+            "pointer": 86,
+            "specificDescription": "",
+            "fingerprint": "b7f04d9c9dee48c85e4d83f19aaeee352f4944f5"
+          },
+          {
+            "pointer": 87,
+            "specificDescription": "",
+            "fingerprint": "5b5fd93bcb510af7aa9487a31830d89cc70eeed6"
+          },
+          {
+            "pointer": 4,
+            "specificDescription": "",
+            "fingerprint": "800a5461695400f9fde7076444d05c01ca7afc03"
+          },
+          {
+            "pointer": 68,
+            "specificDescription": "",
+            "fingerprint": "7dbfe2c7236bb60164e98c808fd98654ba9da980"
+          },
+          {
+            "pointer": 66,
+            "specificDescription": "",
+            "fingerprint": "d8a6c2537cb243279d1f8ebd09f1615f628cadb2"
+          },
+          {
+            "pointer": 67,
+            "specificDescription": "",
+            "fingerprint": "da92e188a3e122f55de9aacd88e581cf2dda01dc"
+          },
+          {
+            "pointer": 97,
+            "specificDescription": "",
+            "fingerprint": "398b45204a477bf67db8a2504871eee46e2aea01"
+          },
+          {
+            "pointer": 95,
+            "specificDescription": "",
+            "fingerprint": "e48c18ca0e7ef394fb26728a9a7f028400e6d652"
+          },
+          {
+            "pointer": 96,
+            "specificDescription": "",
+            "fingerprint": "060c5348c2c2a60d2583eaef99bb807bf56a19bb"
+          },
+          {
+            "pointer": 7,
+            "specificDescription": "",
+            "fingerprint": "49a08b4df89eea2e54fa3593b993c64aca23da44"
+          },
+          {
+            "pointer": 101,
+            "specificDescription": "",
+            "fingerprint": "9e696ce63f0bfbc2e748a38ad5eba78b9b467ef5"
+          },
+          {
+            "pointer": 19,
+            "specificDescription": "",
+            "fingerprint": "c3adcef6284a47000ba944e675b6f0d346fc057a"
+          },
+          {
+            "pointer": 17,
+            "specificDescription": "",
+            "fingerprint": "8f9e3a034f6213b5d458f19b9528cb2ffed9d9ba"
+          },
+          {
+            "pointer": 18,
+            "specificDescription": "",
+            "fingerprint": "455899740dccb1f39f5ff4a272ce28e37658a6a1"
+          },
+          {
+            "pointer": 52,
+            "specificDescription": "",
+            "fingerprint": "83ec4ae8fc4964be5c63136cc8d984bf6f057053"
+          },
+          {
+            "pointer": 53,
+            "specificDescription": "",
+            "fingerprint": "34bf652274f954e16c9900766e9013a03ec6d9cc"
+          },
+          {
+            "pointer": 54,
+            "specificDescription": "",
+            "fingerprint": "417a6d3b6d2ea1fc26a25f80449efa0d25c846f0"
+          },
+          {
+            "pointer": 38,
+            "specificDescription": "",
+            "fingerprint": "5d379de55ce0c4d534f309b4a53be197bf3bfb73"
+          },
+          {
+            "pointer": 39,
+            "specificDescription": "",
+            "fingerprint": "32f2be4369757b7f7726e48519089195cb490e76"
+          },
+          {
+            "pointer": 37,
+            "specificDescription": "",
+            "fingerprint": "915e55762088da1bfffafc89ecd01af87ad482f0"
+          },
+          {
+            "pointer": 24,
+            "specificDescription": "",
+            "fingerprint": "36967f4b7c33d3aeda480c289e7604820156890c"
+          },
+          {
+            "pointer": 25,
+            "specificDescription": "",
+            "fingerprint": "b8ab57494d0a3e20a9b3f1093ae7700d171c5966"
+          }
+        ],
+        "tooManyError": true
+      },
+      "v3-warning-schema-sample-improper": {
+        "description": "Value of the 'x-42c-sample' schema extension is not consistent with the schema",
+        "totalIssues": 4,
+        "issues": [
+          {
+            "pointer": 64,
+            "specificDescription": "",
+            "fingerprint": "e623776b59fad2811116e5ec5d6f83661d169b3d"
+          },
+          {
+            "pointer": 94,
+            "specificDescription": "",
+            "fingerprint": "37a512d3e106c94c193df5dfca1c9541082fe893"
+          },
+          {
+            "pointer": 11,
+            "specificDescription": "",
+            "fingerprint": "ff5f0b97d68ec6e3f00d1c256430d1dd9ee726f1"
+          },
+          {
+            "pointer": 27,
+            "specificDescription": "",
+            "fingerprint": "c177d8dd39152430d13891b745d12ce47e4c600c"
+          }
+        ],
+        "tooManyError": false
+      }
+    }
+  },
+  "minimalReport": false,
+  "maxEntriesPerIssue": 30,
+  "maxImpactedPerEntry": 30,
+  "security": {
+    "issueCounter": 4,
+    "score": 15,
+    "criticality": 3,
+    "issues": {
+      "v3-global-securityrequirement-apikey-inheader": {
+        "description": "API keys in a header transported over network",
+        "issues": [
+          {
+            "score": -7.5,
+            "pointer": 102,
+            "tooManyImpacted": true,
+            "pointersAffected": [
+              2,
+              5,
+              8,
+              10,
+              13,
+              15,
+              20,
+              22,
+              26,
+              29,
+              31,
+              33,
+              35,
+              40,
+              42,
+              44,
+              46,
+              48,
+              50,
+              55,
+              57,
+              59,
+              61,
+              63,
+              69,
+              71,
+              73,
+              75,
+              77,
+              79,
+              81
+            ],
+            "criticality": 3,
+            "request": true,
+            "fingerprint": "5670c715460d92bbff5ea346a390118aa0963ee1"
+          }
+        ],
+        "issueCounter": 1,
+        "score": -7.5,
+        "criticality": 3,
+        "tooManyError": false
+      },
+      "v3-global-securityrequirement-apikey-inquery": {
+        "description": "API keys in query parameters transported over network",
+        "issues": [
+          {
+            "score": -7.5,
+            "pointer": 103,
+            "tooManyImpacted": true,
+            "pointersAffected": [
+              2,
+              5,
+              8,
+              10,
+              13,
+              15,
+              20,
+              22,
+              26,
+              29,
+              31,
+              33,
+              35,
+              40,
+              42,
+              44,
+              46,
+              48,
+              50,
+              55,
+              57,
+              59,
+              61,
+              63,
+              69,
+              71,
+              73,
+              75,
+              77,
+              79,
+              81
+            ],
+            "criticality": 3,
+            "request": true,
+            "fingerprint": "0924d00389731f6faf60c65288d68d1e9c40ac35"
+          }
+        ],
+        "issueCounter": 1,
+        "score": -7.5,
+        "criticality": 3,
+        "tooManyError": false
+      },
+      "v3-global-securityscheme-apikey-inheader": {
+        "description": "Transporting API keys in a header over network allowed",
+        "issues": [
+          {
+            "score": 0,
+            "pointer": 0,
+            "tooManyImpacted": false,
+            "criticality": 1,
+            "request": true,
+            "fingerprint": "f29b957f3288d9f300eddef67154aea5195ecf85"
+          }
+        ],
+        "issueCounter": 1,
+        "score": 0,
+        "criticality": 1,
+        "tooManyError": false
+      },
+      "v3-global-securityscheme-apikey-inquery": {
+        "description": "Transporting API keys in query parameters over network allowed",
+        "issues": [
+          {
+            "score": 0,
+            "pointer": 1,
+            "tooManyImpacted": false,
+            "criticality": 1,
+            "request": true,
+            "fingerprint": "76146bf099c561e8d67fd7174809e788fef16fed"
+          }
+        ],
+        "issueCounter": 1,
+        "score": 0,
+        "criticality": 1,
+        "tooManyError": false
+      }
+    },
+    "subgroupIssueCounter": {
+      "authentication": {
+        "none": 0,
+        "info": 2,
+        "low": 0,
+        "medium": 2,
+        "high": 0,
+        "critical": 0
+      },
+      "authorization": {
+        "none": 0,
+        "info": 0,
+        "low": 0,
+        "medium": 0,
+        "high": 0,
+        "critical": 0
+      },
+      "transport": {
+        "none": 0,
+        "info": 0,
+        "low": 0,
+        "medium": 0,
+        "high": 0,
+        "critical": 0
+      }
+    }
+  },
+  "data": {
+    "issueCounter": 79,
+    "score": 69.04,
+    "criticality": 3,
+    "issues": {
+      "v3-response-404": {
+        "description": "404 response should be defined for all GET, PUT, HEAD, and DELETE operations",
+        "issues": [
+          {
+            "score": -0.01,
+            "pointer": 9,
+            "tooManyImpacted": false,
+            "criticality": 3,
+            "response": true,
+            "fingerprint": "84f14e5c457f762a1c76685ad219ee1492c86e9d"
+          },
+          {
+            "score": -0.01,
+            "pointer": 12,
+            "tooManyImpacted": false,
+            "criticality": 3,
+            "response": true,
+            "fingerprint": "ff7ba2e7f9c9a00f6f2a1aee07f20e7a5ae2261f"
+          },
+          {
+            "score": -0.01,
+            "pointer": 14,
+            "tooManyImpacted": false,
+            "criticality": 3,
+            "response": true,
+            "fingerprint": "b6e8d37740ce250610c44ff7f918be1e1d64be0d"
+          },
+          {
+            "score": -0.01,
+            "pointer": 21,
+            "tooManyImpacted": false,
+            "criticality": 3,
+            "response": true,
+            "fingerprint": "4ce271893c44e0f7a56e17fe8310cd76d9ec7b8a"
+          },
+          {
+            "score": -0.01,
+            "pointer": 23,
+            "tooManyImpacted": false,
+            "criticality": 3,
+            "response": true,
+            "fingerprint": "b3005173391e15aaa131c260e5c30cb156a63eda"
+          },
+          {
+            "score": -0.01,
+            "pointer": 28,
+            "tooManyImpacted": false,
+            "criticality": 3,
+            "response": true,
+            "fingerprint": "48f66f6abffeee14ddbb18630f4e5b09d182b497"
+          },
+          {
+            "score": -0.01,
+            "pointer": 30,
+            "tooManyImpacted": false,
+            "criticality": 3,
+            "response": true,
+            "fingerprint": "a1f5e2a2bd0dfb3947fe33cafc84a16256b21e65"
+          },
+          {
+            "score": -0.01,
+            "pointer": 32,
+            "tooManyImpacted": false,
+            "criticality": 3,
+            "response": true,
+            "fingerprint": "153feb0ad81eb3e07e54d668aca35c5956cb78b7"
+          },
+          {
+            "score": -0.01,
+            "pointer": 34,
+            "tooManyImpacted": false,
+            "criticality": 3,
+            "response": true,
+            "fingerprint": "aa9959b6fe6292feb496b81e28f97e15d98e3e6b"
+          },
+          {
+            "score": -0.01,
+            "pointer": 36,
+            "tooManyImpacted": false,
+            "criticality": 3,
+            "response": true,
+            "fingerprint": "68e6d613333f051ba798aee26883be28604f317c"
+          },
+          {
+            "score": -0.01,
+            "pointer": 41,
+            "tooManyImpacted": false,
+            "criticality": 3,
+            "response": true,
+            "fingerprint": "8acca7c3d3126181b5455aba5f9bec2e4dd13199"
+          },
+          {
+            "score": -0.01,
+            "pointer": 43,
+            "tooManyImpacted": false,
+            "criticality": 3,
+            "response": true,
+            "fingerprint": "85813381aa35f9840abc401b12d353daf927d6d0"
+          },
+          {
+            "score": -0.01,
+            "pointer": 45,
+            "tooManyImpacted": false,
+            "criticality": 3,
+            "response": true,
+            "fingerprint": "683f84268ab865d1c562f79199f95027aa8dc715"
+          },
+          {
+            "score": -0.01,
+            "pointer": 47,
+            "tooManyImpacted": false,
+            "criticality": 3,
+            "response": true,
+            "fingerprint": "2986bf9ad014d0cdd95f37fd0aad112272125cd4"
+          },
+          {
+            "score": -0.01,
+            "pointer": 49,
+            "tooManyImpacted": false,
+            "criticality": 3,
+            "response": true,
+            "fingerprint": "782bb71906c8d323ab584c44fbfa5244cb0b6ab3"
+          },
+          {
+            "score": -0.01,
+            "pointer": 51,
+            "tooManyImpacted": false,
+            "criticality": 3,
+            "response": true,
+            "fingerprint": "ed7350098415c42936fd1fa2f33213710ae5d99d"
+          },
+          {
+            "score": -0.01,
+            "pointer": 58,
+            "tooManyImpacted": false,
+            "criticality": 3,
+            "response": true,
+            "fingerprint": "bf7a67dbcfba0fb31f68ff6bb41e60ef58e54f2d"
+          },
+          {
+            "score": -0.01,
+            "pointer": 60,
+            "tooManyImpacted": false,
+            "criticality": 3,
+            "response": true,
+            "fingerprint": "ef0cbbc6d46af25c71ecdf28ec03555d14b17690"
+          },
+          {
+            "score": -0.01,
+            "pointer": 62,
+            "tooManyImpacted": false,
+            "criticality": 3,
+            "response": true,
+            "fingerprint": "c081bb4672db001a69e3aa3225f6dca11d7b178d"
+          },
+          {
+            "score": -0.01,
+            "pointer": 65,
+            "tooManyImpacted": false,
+            "criticality": 3,
+            "response": true,
+            "fingerprint": "9932d1d4a828abdc9d68fb097894fc58de702ce9"
+          },
+          {
+            "score": -0.01,
+            "pointer": 72,
+            "tooManyImpacted": false,
+            "criticality": 3,
+            "response": true,
+            "fingerprint": "62941c74282f773f889463574e65bb381439f813"
+          },
+          {
+            "score": -0.01,
+            "pointer": 74,
+            "tooManyImpacted": false,
+            "criticality": 3,
+            "response": true,
+            "fingerprint": "416e13dae4490086a143a485946075e489590e02"
+          },
+          {
+            "score": -0.01,
+            "pointer": 78,
+            "tooManyImpacted": false,
+            "criticality": 3,
+            "response": true,
+            "fingerprint": "ea747cf94e21b3edeacbda9594970fdc19c14386"
+          },
+          {
+            "score": -0.01,
+            "pointer": 80,
+            "tooManyImpacted": false,
+            "criticality": 3,
+            "response": true,
+            "fingerprint": "e4ebbb14601fdacce6f05bc1a4ff703a05501062"
+          },
+          {
+            "score": -0.01,
+            "pointer": 82,
+            "tooManyImpacted": false,
+            "criticality": 3,
+            "response": true,
+            "fingerprint": "9591d518b30a0053b194c32a5b713a62ae4b4dee"
+          },
+          {
+            "score": -0.01,
+            "pointer": 83,
+            "tooManyImpacted": false,
+            "criticality": 3,
+            "response": true,
+            "fingerprint": "0735056fd44773512a96c26dec8a9e448a18e278"
+          },
+          {
+            "score": -0.01,
+            "pointer": 84,
+            "tooManyImpacted": false,
+            "criticality": 3,
+            "response": true,
+            "fingerprint": "c7d71929e395b2aead4329e4dc2a6d17418abb4d"
+          },
+          {
+            "score": -0.01,
+            "pointer": 88,
+            "tooManyImpacted": false,
+            "criticality": 3,
+            "response": true,
+            "fingerprint": "92e7239ad08734c61955ff383ee6806fe1ef097e"
+          },
+          {
+            "score": -0.01,
+            "pointer": 89,
+            "tooManyImpacted": false,
+            "criticality": 3,
+            "response": true,
+            "fingerprint": "cc4e3dca27dd9836c717632b7ea60ed386b5a3b5"
+          },
+          {
+            "score": -0.01,
+            "pointer": 90,
+            "tooManyImpacted": false,
+            "criticality": 3,
+            "response": true,
+            "fingerprint": "bf8b45ccb5ee17977e4f75ce49562327b04bd020"
+          }
+        ],
+        "issueCounter": 36,
+        "score": -0.44,
+        "criticality": 3,
+        "tooManyError": false
+      },
+      "v3-response-default-undefined": {
+        "description": "No default response defined for the operation",
+        "issues": [
+          {
+            "score": -0.01,
+            "pointer": 6,
+            "tooManyImpacted": false,
+            "criticality": 3,
+            "response": true,
+            "fingerprint": "64fb1ed4c10101b4d37a2776a4bf8788b947271e"
+          },
+          {
+            "score": -0.01,
+            "pointer": 9,
+            "tooManyImpacted": false,
+            "criticality": 3,
+            "response": true,
+            "fingerprint": "a79e7c73d8d51764547846d5f3ea142ca85050a4"
+          },
+          {
+            "score": -0.01,
+            "pointer": 12,
+            "tooManyImpacted": false,
+            "criticality": 3,
+            "response": true,
+            "fingerprint": "a571fe7e72bb972f80f7e548f89d39400973a3fd"
+          },
+          {
+            "score": -0.01,
+            "pointer": 14,
+            "tooManyImpacted": false,
+            "criticality": 3,
+            "response": true,
+            "fingerprint": "644d3e45b58ba2f9ab72c9587ec02627f601a3f8"
+          },
+          {
+            "score": -0.01,
+            "pointer": 16,
+            "tooManyImpacted": false,
+            "criticality": 3,
+            "response": true,
+            "fingerprint": "9b95e6de071528f336b7e402d8af62c442923f5c"
+          },
+          {
+            "score": -0.01,
+            "pointer": 21,
+            "tooManyImpacted": false,
+            "criticality": 3,
+            "response": true,
+            "fingerprint": "10beb2a57289dc3320d07e57cb0117ea75b44508"
+          },
+          {
+            "score": -0.01,
+            "pointer": 23,
+            "tooManyImpacted": false,
+            "criticality": 3,
+            "response": true,
+            "fingerprint": "3ffd63ce4d75f444d232116905d585c63b91c7ed"
+          },
+          {
+            "score": -0.01,
+            "pointer": 28,
+            "tooManyImpacted": false,
+            "criticality": 3,
+            "response": true,
+            "fingerprint": "7df4536c5cecb6d537768e39986e548a58f0afbd"
+          },
+          {
+            "score": -0.01,
+            "pointer": 30,
+            "tooManyImpacted": false,
+            "criticality": 3,
+            "response": true,
+            "fingerprint": "ca763044743146af11470db07ef24a8867d4893a"
+          },
+          {
+            "score": -0.01,
+            "pointer": 32,
+            "tooManyImpacted": false,
+            "criticality": 3,
+            "response": true,
+            "fingerprint": "15760dd5a3937d0eebeb6ae6d89373da7dab2643"
+          },
+          {
+            "score": -0.01,
+            "pointer": 34,
+            "tooManyImpacted": false,
+            "criticality": 3,
+            "response": true,
+            "fingerprint": "b3cca611e8a16fc61d24228f55aa2ad6dfe2d3a8"
+          },
+          {
+            "score": -0.01,
+            "pointer": 36,
+            "tooManyImpacted": false,
+            "criticality": 3,
+            "response": true,
+            "fingerprint": "19045e9b05e205c8480e45551c7a0efcd6a91ce6"
+          },
+          {
+            "score": -0.01,
+            "pointer": 41,
+            "tooManyImpacted": false,
+            "criticality": 3,
+            "response": true,
+            "fingerprint": "1eaea96e4c4a1a666d27e56559a81cd64c175b60"
+          },
+          {
+            "score": -0.01,
+            "pointer": 43,
+            "tooManyImpacted": false,
+            "criticality": 3,
+            "response": true,
+            "fingerprint": "bbf9c098769023f7d25a8c5211436121ca7be72f"
+          },
+          {
+            "score": -0.01,
+            "pointer": 45,
+            "tooManyImpacted": false,
+            "criticality": 3,
+            "response": true,
+            "fingerprint": "c6c45b988eb0741db083eb51d46e495417316b29"
+          },
+          {
+            "score": -0.01,
+            "pointer": 47,
+            "tooManyImpacted": false,
+            "criticality": 3,
+            "response": true,
+            "fingerprint": "5a01cf3a052eb53fb0af5ffbadb79ad87a543306"
+          },
+          {
+            "score": -0.01,
+            "pointer": 49,
+            "tooManyImpacted": false,
+            "criticality": 3,
+            "response": true,
+            "fingerprint": "c6a60a5a04de63980907a6ccf02fd6824680d97c"
+          },
+          {
+            "score": -0.01,
+            "pointer": 51,
+            "tooManyImpacted": false,
+            "criticality": 3,
+            "response": true,
+            "fingerprint": "d94aeebdebb39f5a33ae7125d47dde9225d34959"
+          },
+          {
+            "score": -0.01,
+            "pointer": 56,
+            "tooManyImpacted": false,
+            "criticality": 3,
+            "response": true,
+            "fingerprint": "4a3ba7fd84236850d5b224b23a9afd8246106b02"
+          },
+          {
+            "score": -0.01,
+            "pointer": 58,
+            "tooManyImpacted": false,
+            "criticality": 3,
+            "response": true,
+            "fingerprint": "0efbdaed2adfb75214c8ec6f684e28a0ab3108d1"
+          },
+          {
+            "score": -0.01,
+            "pointer": 60,
+            "tooManyImpacted": false,
+            "criticality": 3,
+            "response": true,
+            "fingerprint": "57f51d5ec8bf509a91de225dbf0e67812bf5ccc4"
+          },
+          {
+            "score": -0.01,
+            "pointer": 62,
+            "tooManyImpacted": false,
+            "criticality": 3,
+            "response": true,
+            "fingerprint": "36d533c76e3ad0abdccc1d55d0d36ee3e871bf06"
+          },
+          {
+            "score": -0.01,
+            "pointer": 65,
+            "tooManyImpacted": false,
+            "criticality": 3,
+            "response": true,
+            "fingerprint": "3244e641e6dbbe2e3d9e2f67062e9234628571f5"
+          },
+          {
+            "score": -0.01,
+            "pointer": 70,
+            "tooManyImpacted": false,
+            "criticality": 3,
+            "response": true,
+            "fingerprint": "2173ae7d34f39128ca17b644047ca9164bc75d9c"
+          },
+          {
+            "score": -0.01,
+            "pointer": 72,
+            "tooManyImpacted": false,
+            "criticality": 3,
+            "response": true,
+            "fingerprint": "1e74085dc90d137a2b9bd04b6e9f7c194fe442db"
+          },
+          {
+            "score": -0.01,
+            "pointer": 74,
+            "tooManyImpacted": false,
+            "criticality": 3,
+            "response": true,
+            "fingerprint": "22664a130942351ee4d5ae82821b03740b771bd7"
+          },
+          {
+            "score": -0.01,
+            "pointer": 76,
+            "tooManyImpacted": false,
+            "criticality": 3,
+            "response": true,
+            "fingerprint": "7c7de245caa5826255dbb7d105f36bdfb0419f0e"
+          },
+          {
+            "score": -0.01,
+            "pointer": 78,
+            "tooManyImpacted": false,
+            "criticality": 3,
+            "response": true,
+            "fingerprint": "eadd5511339948605db03f3b7e856775138e9b37"
+          },
+          {
+            "score": -0.01,
+            "pointer": 80,
+            "tooManyImpacted": false,
+            "criticality": 3,
+            "response": true,
+            "fingerprint": "3956a323431bf2dc61c36b1f2b51885f85fa20e7"
+          },
+          {
+            "score": -0.01,
+            "pointer": 82,
+            "tooManyImpacted": false,
+            "criticality": 3,
+            "response": true,
+            "fingerprint": "ff6ff953d1068bb6c5ecdbdf27e2096541668bb1"
+          },
+          {
+            "score": -0.01,
+            "pointer": 3,
+            "tooManyImpacted": false,
+            "criticality": 3,
+            "response": true,
+            "fingerprint": "ee7aea1c4397c93c1747c800966d401247e68cd2"
+          }
+        ],
+        "issueCounter": 43,
+        "score": -0.52,
+        "criticality": 3,
+        "tooManyError": true
+      }
+    },
+    "subgroupIssueCounter": {
+      "parameters": {
+        "none": 0,
+        "info": 0,
+        "low": 0,
+        "medium": 0,
+        "high": 0,
+        "critical": 0
+      },
+      "responseHeader": {
+        "none": 0,
+        "info": 0,
+        "low": 0,
+        "medium": 0,
+        "high": 0,
+        "critical": 0
+      },
+      "responseDefinition": {
+        "none": 0,
+        "info": 0,
+        "low": 0,
+        "medium": 79,
+        "high": 0,
+        "critical": 0
+      },
+      "schema": {
+        "none": 0,
+        "info": 0,
+        "low": 0,
+        "medium": 0,
+        "high": 0,
+        "critical": 0
+      },
+      "paths": {
+        "none": 0,
+        "info": 0,
+        "low": 0,
+        "medium": 0,
+        "high": 0,
+        "critical": 0
+      }
+    }
+  },
+  "issuesKey": [
+    "v3-global-securityscheme-apikey-inquery",
+    "v3-global-securityrequirement-apikey-inheader",
+    "v3-global-securityrequirement-apikey-inquery",
+    "v3-response-default-undefined",
+    "v3-response-404",
+    "v3-warning-example-schema-not-consistent",
+    "v3-warning-schema-sample-improper",
+    "v3-global-securityscheme-apikey-inheader"
+  ],
+  "skippedIssues": [
+    "v3-schema-response-string-pattern"
+  ],
+  "summary": {
+    "oasVersion": "3.0.1",
+    "apiVersion": "v7.0",
+    "basepath": "",
+    "apiName": "EAM API",
+    "description": "The Enterprise Architecture Management API exposes information on Uniper's Business Application, Robots and APIs that are stored within ServiceNow.",
+    "endpoints": [
+      "https://gateway-dev.apis.uniper.energy/api/eam/v7.0"
+    ],
+    "pathCounter": 1,
+    "operationCounter": 43,
+    "parameterCounter": 108,
+    "requestBodyCounter": 1,
+    "schemesCounter": {
+      "https": 43
+    },
+    "requestContentType": {
+      "application/*+json": 1,
+      "application/json": 1,
+      "text/json": 1
+    },
+    "responseContentType": {
+      "application/json": 309,
+      "application/problem+json": 266,
+      "text/json": 43,
+      "text/plain": 43
+    },
+    "security": [
+      [
+        "apiKeyHeader"
+      ],
+      [
+        "apiKeyQuery"
+      ]
+    ],
+    "securitySchemes": {
+      "apiKeyHeader": {
+        "counterInsecure": 0,
+        "counterSecure": 43,
+        "type": "apiKey",
+        "apiKeyIn": "header",
+        "apiKeyName": "Ocp-Apim-Subscription-Key"
+      },
+      "apiKeyQuery": {
+        "counterInsecure": 0,
+        "counterSecure": 43,
+        "type": "apiKey",
+        "apiKeyIn": "query",
+        "apiKeyName": "MUST-NOT-BE-USED-DUE-TO-SECURITY-RISK-CHANGES-TO-BE-AUDITED-98bc737ed4524729"
+      }
+    },
+    "componentsSchemasCounter": 15,
+    "componentsResponsesCounter": 0,
+    "componentsParametersCounter": 0,
+    "componentsExamplesCounter": 0,
+    "componentsRequestBodiesCounter": 0,
+    "componentsHeadersCounter": 0,
+    "componentsSecuritySchemesCounter": 2,
+    "componentsLinksCounter": 0,
+    "componentsCallbacksCounter": 0
+  }
+}

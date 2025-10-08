@@ -1,0 +1,1080 @@
+{
+  "index": [
+    "/components/schemas/CartItem",
+    "/components/schemas/CartItem/properties/productId",
+    "/components/schemas/CartItem/properties/quantity",
+    "/components/schemas/Money",
+    "/components/schemas/Money/properties/amount",
+    "/components/schemas/Money/properties/currency",
+    "/components/schemas/Order",
+    "/components/schemas/Order/properties/id",
+    "/components/schemas/Order/properties/items",
+    "/components/schemas/Product",
+    "/components/schemas/Product/properties/id",
+    "/components/schemas/Product/properties/name",
+    "/components/schemas/Product/properties/tags",
+    "/components/schemas/Product/properties/tags/items",
+    "/components/securitySchemes/apiKeyAuth",
+    "/paths/~1carts~1{cartId}~1items/post",
+    "/paths/~1carts~1{cartId}~1items/post/parameters/0",
+    "/paths/~1carts~1{cartId}~1items/post/parameters/0/schema",
+    "/paths/~1carts~1{cartId}~1items/post/responses",
+    "/paths/~1carts~1{cartId}~1items/post/responses/201",
+    "/paths/~1orders/post/requestBody/content/application~1json",
+    "/paths/~1orders/post/requestBody/content/application~1json/schema",
+    "/paths/~1orders/post/requestBody/content/application~1json/schema/properties/cartId",
+    "/paths/~1orders/post/requestBody/content/application~1json/schema/properties/idempotencyKey",
+    "/paths/~1orders/post/responses",
+    "/paths/~1products/get",
+    "/paths/~1products/get/parameters/0",
+    "/paths/~1products/get/parameters/0/schema",
+    "/paths/~1products/get/parameters/1/schema",
+    "/paths/~1products/get/parameters/2",
+    "/paths/~1products/get/parameters/2/schema",
+    "/paths/~1products/get/responses",
+    "/paths/~1products/get/responses/200/content/application~1json/schema",
+    "/paths/~1products/get/responses/200/content/application~1json/schema/properties/items",
+    "/paths/~1products/get/responses/200/content/application~1json/schema/properties/nextCursor",
+    "/paths/~1products~1{id}/get",
+    "/paths/~1products~1{id}/get/parameters/0",
+    "/paths/~1products~1{id}/get/parameters/0/schema",
+    "/paths/~1products~1{id}/get/responses",
+    "/paths/~1webhooks~1orders/post",
+    "/paths/~1webhooks~1orders/post/requestBody/content/application~1json",
+    "/paths/~1webhooks~1orders/post/responses",
+    "/paths/~1webhooks~1orders/post/responses/200",
+    "/security/0/apiKeyAuth"
+  ],
+  "assessmentVersion": "3.49.0",
+  "assessmentReportVersion": "1.0.2",
+  "commit": "8829ec00e6dd7b1cda5e26335310cb87d4b84c1d-E",
+  "oasVersion": "3.0.3",
+  "apiVersion": "2.3.1",
+  "fileId": "793bb2be-dfad-4137-b14c-0a61c271e8b4",
+  "apiId": "",
+  "openapiState": "valid",
+  "executionDateTime": 1759761086,
+  "score": 25.85,
+  "valid": true,
+  "criticality": 4,
+  "issueCounter": 78,
+  "warnings": {
+    "issues": {
+      "v3-warning-sample-undefined": {
+        "description": "No sample values or examples were provided for API Conformance Scan",
+        "totalIssues": 6,
+        "issues": [
+          {
+            "pointer": 20,
+            "specificDescription": "No sample defined in the 'Request Body' object",
+            "fingerprint": "804be02e22074b343ac947b83db460dacd60439f"
+          },
+          {
+            "pointer": 40,
+            "specificDescription": "No sample defined in the 'Request Body' object",
+            "fingerprint": "b95334ccd830afb390d4681cb976017f57bed484"
+          },
+          {
+            "pointer": 26,
+            "specificDescription": "No sample defined in the 'Parameter' object",
+            "fingerprint": "67df91dfe4789c9d72d40adc0702afe630c495b4"
+          },
+          {
+            "pointer": 29,
+            "specificDescription": "No sample defined in the 'Parameter' object",
+            "fingerprint": "727caf13beb53687c0c31f2260a9c0684d6e1ca4"
+          },
+          {
+            "pointer": 36,
+            "specificDescription": "No sample defined in the 'Parameter' object",
+            "fingerprint": "6fa01899d7fec4e8592002f548a9f97859a494da"
+          },
+          {
+            "pointer": 16,
+            "specificDescription": "No sample defined in the 'Parameter' object",
+            "fingerprint": "19b48e48598340d6bbbc4c712ade74106a36aaa4"
+          }
+        ],
+        "tooManyError": false
+      }
+    }
+  },
+  "minimalReport": false,
+  "maxEntriesPerIssue": 30,
+  "maxImpactedPerEntry": 30,
+  "security": {
+    "issueCounter": 2,
+    "score": 18,
+    "criticality": 3,
+    "issues": {
+      "v3-global-securityrequirement-apikey-inheader": {
+        "description": "API keys in a header transported over network",
+        "issues": [
+          {
+            "score": -12,
+            "pointer": 43,
+            "tooManyImpacted": false,
+            "pointersAffected": [
+              15,
+              25,
+              35,
+              39
+            ],
+            "criticality": 3,
+            "request": true,
+            "fingerprint": "fb8825281b087d31253ad22d2052863224dfe99d"
+          }
+        ],
+        "issueCounter": 1,
+        "score": -12,
+        "criticality": 3,
+        "tooManyError": false
+      },
+      "v3-global-securityscheme-apikey-inheader": {
+        "description": "Transporting API keys in a header over network allowed",
+        "issues": [
+          {
+            "score": 0,
+            "pointer": 14,
+            "tooManyImpacted": false,
+            "criticality": 1,
+            "request": true,
+            "fingerprint": "e876f413c7502145555c47d40e6be7a846dae838"
+          }
+        ],
+        "issueCounter": 1,
+        "score": 0,
+        "criticality": 1,
+        "tooManyError": false
+      }
+    },
+    "subgroupIssueCounter": {
+      "authentication": {
+        "none": 0,
+        "info": 1,
+        "low": 0,
+        "medium": 1,
+        "high": 0,
+        "critical": 0
+      },
+      "authorization": {
+        "none": 0,
+        "info": 0,
+        "low": 0,
+        "medium": 0,
+        "high": 0,
+        "critical": 0
+      },
+      "transport": {
+        "none": 0,
+        "info": 0,
+        "low": 0,
+        "medium": 0,
+        "high": 0,
+        "critical": 0
+      }
+    }
+  },
+  "data": {
+    "issueCounter": 76,
+    "score": 7.85,
+    "criticality": 4,
+    "issues": {
+      "v3-response-401": {
+        "description": "If operation has security defined, the 401 response should be defined",
+        "issues": [
+          {
+            "score": -0.14,
+            "pointer": 18,
+            "tooManyImpacted": false,
+            "criticality": 3,
+            "response": true,
+            "fingerprint": "8c8183027600b14cdb5889ac78af2c4306ebf586"
+          },
+          {
+            "score": -0.14,
+            "pointer": 24,
+            "tooManyImpacted": false,
+            "criticality": 3,
+            "response": true,
+            "fingerprint": "616410db13ce5756bef4c499529300a8b23000db"
+          },
+          {
+            "score": -0.14,
+            "pointer": 31,
+            "tooManyImpacted": false,
+            "criticality": 3,
+            "response": true,
+            "fingerprint": "705e00170b5197dffdf1d89e44b3453307b9b0cb"
+          },
+          {
+            "score": -0.14,
+            "pointer": 38,
+            "tooManyImpacted": false,
+            "criticality": 3,
+            "response": true,
+            "fingerprint": "f0724933309c91ba363cfb82b85ff87d5af580e5"
+          },
+          {
+            "score": -0.14,
+            "pointer": 41,
+            "tooManyImpacted": false,
+            "criticality": 3,
+            "response": true,
+            "fingerprint": "e5897fce8305a21ca139b55a6b0d567b82e07992"
+          }
+        ],
+        "issueCounter": 5,
+        "score": -0.7,
+        "criticality": 3,
+        "tooManyError": false
+      },
+      "v3-response-403": {
+        "description": "If operation has security defined, the 403 response should be defined",
+        "issues": [
+          {
+            "score": -0.14,
+            "pointer": 18,
+            "tooManyImpacted": false,
+            "criticality": 3,
+            "response": true,
+            "fingerprint": "28396f2b14b1230e5545c4015e534c1249809606"
+          },
+          {
+            "score": -0.14,
+            "pointer": 24,
+            "tooManyImpacted": false,
+            "criticality": 3,
+            "response": true,
+            "fingerprint": "16543d3808f26541fec14a2785eaa49fccb2a8c9"
+          },
+          {
+            "score": -0.14,
+            "pointer": 31,
+            "tooManyImpacted": false,
+            "criticality": 3,
+            "response": true,
+            "fingerprint": "b78fce3fb06fbbd20c4d636a42b9bac36d5e255a"
+          },
+          {
+            "score": -0.14,
+            "pointer": 38,
+            "tooManyImpacted": false,
+            "criticality": 3,
+            "response": true,
+            "fingerprint": "b006b2e9cdfca7ee708b154350e92093e913e721"
+          },
+          {
+            "score": -0.14,
+            "pointer": 41,
+            "tooManyImpacted": false,
+            "criticality": 3,
+            "response": true,
+            "fingerprint": "fa12ce2de792a153989ff272ed5c75abf2574c08"
+          }
+        ],
+        "issueCounter": 5,
+        "score": -0.7,
+        "criticality": 3,
+        "tooManyError": false
+      },
+      "v3-response-404": {
+        "description": "404 response should be defined for all GET, PUT, HEAD, and DELETE operations",
+        "issues": [
+          {
+            "score": -0.14,
+            "pointer": 31,
+            "tooManyImpacted": false,
+            "criticality": 3,
+            "response": true,
+            "fingerprint": "8ce10d65bf91a475d62bc45dc400ed7ff4adae19"
+          },
+          {
+            "score": -0.14,
+            "pointer": 38,
+            "tooManyImpacted": false,
+            "criticality": 3,
+            "response": true,
+            "fingerprint": "ade978f91b55139796a8cb13b30b423c3cb76610"
+          }
+        ],
+        "issueCounter": 2,
+        "score": -0.28,
+        "criticality": 3,
+        "tooManyError": false
+      },
+      "v3-response-406": {
+        "description": "406 response should be defined for all GET, POST, PUT, PATCH, and DELETE operations",
+        "issues": [
+          {
+            "score": -0.14,
+            "pointer": 18,
+            "tooManyImpacted": false,
+            "criticality": 3,
+            "response": true,
+            "fingerprint": "f1571f709e5f42a19fc31f4bf5352f90a079ce34"
+          },
+          {
+            "score": -0.14,
+            "pointer": 24,
+            "tooManyImpacted": false,
+            "criticality": 3,
+            "response": true,
+            "fingerprint": "e11901c2872e033c3faad60d73b20e946e2e3380"
+          },
+          {
+            "score": -0.14,
+            "pointer": 31,
+            "tooManyImpacted": false,
+            "criticality": 3,
+            "response": true,
+            "fingerprint": "46a4e5a41eae797ce3539db7cf7898bc0da44249"
+          },
+          {
+            "score": -0.14,
+            "pointer": 38,
+            "tooManyImpacted": false,
+            "criticality": 3,
+            "response": true,
+            "fingerprint": "6f4def003e37398d61c1a08b335cdfb34fd97fba"
+          },
+          {
+            "score": -0.14,
+            "pointer": 41,
+            "tooManyImpacted": false,
+            "criticality": 3,
+            "response": true,
+            "fingerprint": "0ce78e11db6afc060a5d121e07ec7594b027d54c"
+          }
+        ],
+        "issueCounter": 5,
+        "score": -0.7,
+        "criticality": 3,
+        "tooManyError": false
+      },
+      "v3-response-415": {
+        "description": "415 response should be defined for operations receiving a body (POST, PUT, PATCH)",
+        "issues": [
+          {
+            "score": -0.14,
+            "pointer": 18,
+            "tooManyImpacted": false,
+            "criticality": 3,
+            "response": true,
+            "fingerprint": "bc9335053710ca6a313a130b2798f251fdc59e2f"
+          },
+          {
+            "score": -0.14,
+            "pointer": 24,
+            "tooManyImpacted": false,
+            "criticality": 3,
+            "response": true,
+            "fingerprint": "6798b1b153a72e04951e5740bb8ae925af698db9"
+          },
+          {
+            "score": -0.14,
+            "pointer": 41,
+            "tooManyImpacted": false,
+            "criticality": 3,
+            "response": true,
+            "fingerprint": "a2899beb939813800045867a4e61704d9c2bbab5"
+          }
+        ],
+        "issueCounter": 3,
+        "score": -0.42,
+        "criticality": 3,
+        "tooManyError": false
+      },
+      "v3-response-429": {
+        "description": "429 response should be defined for all operations",
+        "issues": [
+          {
+            "score": -0.14,
+            "pointer": 18,
+            "tooManyImpacted": false,
+            "criticality": 3,
+            "response": true,
+            "fingerprint": "6d5dd88bcc41db289df2cd444d5b9516fc2b01f4"
+          },
+          {
+            "score": -0.14,
+            "pointer": 24,
+            "tooManyImpacted": false,
+            "criticality": 3,
+            "response": true,
+            "fingerprint": "2fb6f1ceedfb7866052a2c480942a943a4acc919"
+          },
+          {
+            "score": -0.14,
+            "pointer": 31,
+            "tooManyImpacted": false,
+            "criticality": 3,
+            "response": true,
+            "fingerprint": "b4351ce5406af1eaa9ff60ff1ff287e1efce8cf6"
+          },
+          {
+            "score": -0.14,
+            "pointer": 38,
+            "tooManyImpacted": false,
+            "criticality": 3,
+            "response": true,
+            "fingerprint": "680c9bd44bdf91b0b94955051b905af2429623b1"
+          },
+          {
+            "score": -0.14,
+            "pointer": 41,
+            "tooManyImpacted": false,
+            "criticality": 3,
+            "response": true,
+            "fingerprint": "e6e051a37a2a80da1b0df46ecea9b7e214a0940f"
+          }
+        ],
+        "issueCounter": 5,
+        "score": -0.7,
+        "criticality": 3,
+        "tooManyError": false
+      },
+      "v3-response-default-undefined": {
+        "description": "No default response defined for the operation",
+        "issues": [
+          {
+            "score": -0.14,
+            "pointer": 18,
+            "tooManyImpacted": false,
+            "criticality": 3,
+            "response": true,
+            "fingerprint": "02a410ec4f6c2de58196d80044538beeff67ee1f"
+          },
+          {
+            "score": -0.14,
+            "pointer": 24,
+            "tooManyImpacted": false,
+            "criticality": 3,
+            "response": true,
+            "fingerprint": "3b80945eabcc857d715de72b4869313df58948a7"
+          },
+          {
+            "score": -0.14,
+            "pointer": 31,
+            "tooManyImpacted": false,
+            "criticality": 3,
+            "response": true,
+            "fingerprint": "276266c79d6caf8fbeb782bb5c5a7d36f7ecff0f"
+          },
+          {
+            "score": -0.14,
+            "pointer": 38,
+            "tooManyImpacted": false,
+            "criticality": 3,
+            "response": true,
+            "fingerprint": "857bd058f81d2137949d1052abccbb8eb70ade7d"
+          },
+          {
+            "score": -0.14,
+            "pointer": 41,
+            "tooManyImpacted": false,
+            "criticality": 3,
+            "response": true,
+            "fingerprint": "bb73d52871bb754417850b6dc22d1d3becddd7d3"
+          }
+        ],
+        "issueCounter": 5,
+        "score": -0.7,
+        "criticality": 3,
+        "tooManyError": false
+      },
+      "v3-response-schema-undefined": {
+        "description": "Response that should contain a body has no schema defined",
+        "issues": [
+          {
+            "score": -0.98,
+            "pointer": 19,
+            "tooManyImpacted": false,
+            "criticality": 3,
+            "response": true,
+            "fingerprint": "99b935dbe274ead817e6b7251b953c108460ddc2"
+          },
+          {
+            "score": -0.98,
+            "pointer": 42,
+            "tooManyImpacted": false,
+            "criticality": 3,
+            "response": true,
+            "fingerprint": "0f9cd382a687a89cc85fd669a958c06917fbf0a7"
+          }
+        ],
+        "issueCounter": 2,
+        "score": -1.96,
+        "criticality": 3,
+        "tooManyError": false
+      },
+      "v3-schema-request-array-maxitems": {
+        "description": "Array schema in a request has no maximum number of items defined",
+        "issues": [
+          {
+            "score": -0.42,
+            "pointer": 8,
+            "tooManyImpacted": false,
+            "criticality": 4,
+            "request": true,
+            "fingerprint": "fcc9182dc12684631855074fb5671ca9dfc943c4"
+          }
+        ],
+        "issueCounter": 1,
+        "score": -0.42,
+        "criticality": 4,
+        "tooManyError": false
+      },
+      "v3-schema-request-numerical-format": {
+        "description": "Numeric schema in a request has no format defined",
+        "issues": [
+          {
+            "specificDescription": "Numeric schema of type 'integer' has no format defined",
+            "score": -0.75,
+            "pointer": 28,
+            "tooManyImpacted": false,
+            "criticality": 2,
+            "request": true,
+            "fingerprint": "fbde705413dc8feda376a2cb43dd058bff127c12"
+          },
+          {
+            "specificDescription": "Numeric schema of type 'integer' has no format defined",
+            "score": -0.33,
+            "pointer": 2,
+            "tooManyImpacted": false,
+            "criticality": 2,
+            "request": true,
+            "fingerprint": "af40f13891e1eb1298f34474cc2d8cbaaefaac37"
+          }
+        ],
+        "issueCounter": 2,
+        "score": -1.08,
+        "criticality": 2,
+        "tooManyError": false
+      },
+      "v3-schema-request-numerical-max": {
+        "description": "Numeric schema in a request has no maximum defined",
+        "issues": [
+          {
+            "specificDescription": "Numeric schema of type 'integer' has no maximum defined",
+            "score": -0.66,
+            "pointer": 2,
+            "tooManyImpacted": false,
+            "criticality": 3,
+            "request": true,
+            "fingerprint": "62a8188952db2ec590d3963b7f6ec8cc89d20ea0"
+          },
+          {
+            "specificDescription": "Numeric schema of type 'number' has no maximum defined",
+            "score": -0.14,
+            "pointer": 4,
+            "tooManyImpacted": false,
+            "criticality": 3,
+            "request": true,
+            "fingerprint": "00ab0d6496d8728a978b9f91d56aefd1307cff29"
+          }
+        ],
+        "issueCounter": 2,
+        "score": -0.8,
+        "criticality": 3,
+        "tooManyError": false
+      },
+      "v3-schema-request-numerical-min": {
+        "description": "Numeric schema in a request has no minimum defined",
+        "issues": [
+          {
+            "specificDescription": "Numeric schema of type 'integer' has no minimum defined",
+            "score": -0.66,
+            "pointer": 2,
+            "tooManyImpacted": false,
+            "criticality": 3,
+            "request": true,
+            "fingerprint": "95eec04f339116a114ea56cf22193188235d3538"
+          },
+          {
+            "specificDescription": "Numeric schema of type 'number' has no minimum defined",
+            "score": -0.14,
+            "pointer": 4,
+            "tooManyImpacted": false,
+            "criticality": 3,
+            "request": true,
+            "fingerprint": "6ee6cac6e28bc3bb5a30d41caa53b683ba375547"
+          }
+        ],
+        "issueCounter": 2,
+        "score": -0.8,
+        "criticality": 3,
+        "tooManyError": false
+      },
+      "v3-schema-request-object-additionalproperties-true": {
+        "description": "Schema in a request allows additional properties",
+        "issues": [
+          {
+            "score": -5.6,
+            "pointer": 21,
+            "tooManyImpacted": false,
+            "criticality": 3,
+            "request": true,
+            "fingerprint": "29eaf53df588c12f53c61ddd2d703b132d7d5e72"
+          },
+          {
+            "score": -5.6,
+            "pointer": 6,
+            "tooManyImpacted": false,
+            "criticality": 3,
+            "request": true,
+            "fingerprint": "56228370d2d23c0c67003a58135fc3ebda97f6a1"
+          },
+          {
+            "score": -3.29,
+            "pointer": 0,
+            "tooManyImpacted": false,
+            "criticality": 3,
+            "request": true,
+            "fingerprint": "f34d4df60ae84e17b1f9fff9d4a3712422614556"
+          },
+          {
+            "score": -0.7,
+            "pointer": 3,
+            "tooManyImpacted": false,
+            "criticality": 3,
+            "request": true,
+            "fingerprint": "e0d25641b46174d52614e4c8733caf30c8fe209c"
+          }
+        ],
+        "issueCounter": 4,
+        "score": -15.19,
+        "criticality": 3,
+        "tooManyError": false
+      },
+      "v3-schema-request-string-maxlength": {
+        "description": "String schema in a request has no maximum length defined",
+        "issues": [
+          {
+            "score": -4.48,
+            "pointer": 37,
+            "tooManyImpacted": false,
+            "criticality": 3,
+            "request": true,
+            "fingerprint": "8f68c9c87be5492f09f2229da252b1ba84b9ea5d"
+          },
+          {
+            "score": -2.24,
+            "pointer": 17,
+            "tooManyImpacted": false,
+            "criticality": 3,
+            "request": true,
+            "fingerprint": "898b0a272d49c160cc1770c4eb8ea564e8767f3a"
+          },
+          {
+            "score": -1.49,
+            "pointer": 27,
+            "tooManyImpacted": false,
+            "criticality": 3,
+            "request": true,
+            "fingerprint": "2865af5279cd88ec2e2786d647628f975c911bf1"
+          },
+          {
+            "score": -1.49,
+            "pointer": 30,
+            "tooManyImpacted": false,
+            "criticality": 3,
+            "request": true,
+            "fingerprint": "a8c6859020b6bd5278a022f974d4cb462f70d359"
+          },
+          {
+            "score": -1.12,
+            "pointer": 22,
+            "tooManyImpacted": false,
+            "criticality": 3,
+            "request": true,
+            "fingerprint": "b4913aeba60657da963e40401894aba81dd3d283"
+          },
+          {
+            "score": -1.12,
+            "pointer": 23,
+            "tooManyImpacted": false,
+            "criticality": 3,
+            "request": true,
+            "fingerprint": "83f3bb9c39e913e19ca362b00d5c45694fcdd0b5"
+          },
+          {
+            "score": -0.66,
+            "pointer": 1,
+            "tooManyImpacted": false,
+            "criticality": 3,
+            "request": true,
+            "fingerprint": "d1175132e5e20d8185b5e98fdf13c95226f3c9d2"
+          },
+          {
+            "score": -0.56,
+            "pointer": 7,
+            "tooManyImpacted": false,
+            "criticality": 3,
+            "request": true,
+            "fingerprint": "a0f38b715e45da4ac3b0faa90a07e30143be535c"
+          },
+          {
+            "score": -0.14,
+            "pointer": 5,
+            "tooManyImpacted": false,
+            "criticality": 3,
+            "request": true,
+            "fingerprint": "1cf2ba976f6cc1f1b42082a6619e81a54082c1ac"
+          }
+        ],
+        "issueCounter": 9,
+        "score": -13.3,
+        "criticality": 3,
+        "tooManyError": false
+      },
+      "v3-schema-request-string-pattern": {
+        "description": "String schema in a request has no pattern defined",
+        "issues": [
+          {
+            "score": -6.72,
+            "pointer": 37,
+            "tooManyImpacted": false,
+            "criticality": 3,
+            "request": true,
+            "fingerprint": "22dec140d7712e29eb545ea6a4ec512cfd651d52"
+          },
+          {
+            "score": -3.36,
+            "pointer": 17,
+            "tooManyImpacted": false,
+            "criticality": 3,
+            "request": true,
+            "fingerprint": "10a3edddb7f54774611a562c194442978f10bf35"
+          },
+          {
+            "score": -2.24,
+            "pointer": 27,
+            "tooManyImpacted": false,
+            "criticality": 3,
+            "request": true,
+            "fingerprint": "6fef81bd6c138a6a96ed2a5e2566d15a1e6926be"
+          },
+          {
+            "score": -2.24,
+            "pointer": 30,
+            "tooManyImpacted": false,
+            "criticality": 3,
+            "request": true,
+            "fingerprint": "4e933ddea6e29ab6ca07ce53e3f3b61d580dfeda"
+          },
+          {
+            "score": -1.68,
+            "pointer": 22,
+            "tooManyImpacted": false,
+            "criticality": 3,
+            "request": true,
+            "fingerprint": "c31a60bac4e8bfd1b2622554410d4fb047fde49b"
+          },
+          {
+            "score": -1.68,
+            "pointer": 23,
+            "tooManyImpacted": false,
+            "criticality": 3,
+            "request": true,
+            "fingerprint": "bf0140e3421e05b029ebe8f7898b6c71dc322a23"
+          },
+          {
+            "score": -0.99,
+            "pointer": 1,
+            "tooManyImpacted": false,
+            "criticality": 3,
+            "request": true,
+            "fingerprint": "bf4f6e26ea387607dc097cbefb6ca3645bc7d8b4"
+          },
+          {
+            "score": -0.84,
+            "pointer": 7,
+            "tooManyImpacted": false,
+            "criticality": 3,
+            "request": true,
+            "fingerprint": "c4f6136e4f423b356911f98ae8737066141f6007"
+          },
+          {
+            "score": -0.21,
+            "pointer": 5,
+            "tooManyImpacted": false,
+            "criticality": 3,
+            "request": true,
+            "fingerprint": "af9ad43aad69b76ceba889678cc98855d765391a"
+          }
+        ],
+        "issueCounter": 9,
+        "score": -19.96,
+        "criticality": 3,
+        "tooManyError": false
+      },
+      "v3-schema-response-array-maxitems": {
+        "description": "Array schema in a response has no maximum number of items defined",
+        "issues": [
+          {
+            "score": -0.15,
+            "pointer": 33,
+            "tooManyImpacted": false,
+            "criticality": 4,
+            "response": true,
+            "fingerprint": "39203267e80cfdd0c9c398326434ed432d7dd3b3"
+          },
+          {
+            "score": -0.09,
+            "pointer": 12,
+            "tooManyImpacted": false,
+            "criticality": 4,
+            "response": true,
+            "fingerprint": "b4da08a559ccb946155e54d975fdb6c60c742c25"
+          },
+          {
+            "score": -0.07,
+            "pointer": 8,
+            "tooManyImpacted": false,
+            "criticality": 4,
+            "response": true,
+            "fingerprint": "7782974da5100817bb13ce4a5a3c154b9b801f1f"
+          }
+        ],
+        "issueCounter": 3,
+        "score": -0.31,
+        "criticality": 4,
+        "tooManyError": false
+      },
+      "v3-schema-response-object-additionalproperties-true": {
+        "description": "Schema in a response allows additional properties",
+        "issues": [
+          {
+            "score": -1.15,
+            "pointer": 9,
+            "tooManyImpacted": false,
+            "criticality": 3,
+            "response": true,
+            "fingerprint": "165b54598e6b8e3b422cefb9ed84557ce75cbb51"
+          },
+          {
+            "score": -0.98,
+            "pointer": 32,
+            "tooManyImpacted": false,
+            "criticality": 3,
+            "response": true,
+            "fingerprint": "28277e0a6ccc52035c2fea990a38887f18fc4d36"
+          },
+          {
+            "score": -0.98,
+            "pointer": 6,
+            "tooManyImpacted": false,
+            "criticality": 3,
+            "response": true,
+            "fingerprint": "c0ce207e59ea17bfc3426ebef41b34de455c7b0e"
+          },
+          {
+            "score": -0.27,
+            "pointer": 3,
+            "tooManyImpacted": false,
+            "criticality": 3,
+            "response": true,
+            "fingerprint": "b931b42ec3a911e6ee6d3f92d575035fcb9637a5"
+          },
+          {
+            "score": -0.09,
+            "pointer": 0,
+            "tooManyImpacted": false,
+            "criticality": 3,
+            "response": true,
+            "fingerprint": "ec7cee8c4dc47e3c02345557a80974bd76ba8164"
+          }
+        ],
+        "issueCounter": 5,
+        "score": -3.46,
+        "criticality": 3,
+        "tooManyError": false
+      },
+      "v3-schema-response-string-maxlength": {
+        "description": "String schema in a response has no maximum length defined",
+        "issues": [
+          {
+            "score": -0.2,
+            "pointer": 34,
+            "tooManyImpacted": false,
+            "criticality": 3,
+            "response": true,
+            "fingerprint": "73695c8ec3351277450c71374899896a4817c1d1"
+          },
+          {
+            "score": -0.12,
+            "pointer": 10,
+            "tooManyImpacted": false,
+            "criticality": 3,
+            "response": true,
+            "fingerprint": "58ce75e590224005d9861eff4bf5ae6bb859ecc3"
+          },
+          {
+            "score": -0.12,
+            "pointer": 11,
+            "tooManyImpacted": false,
+            "criticality": 3,
+            "response": true,
+            "fingerprint": "836faf84968cb97b186416833bf42d82c5bc053c"
+          },
+          {
+            "score": -0.1,
+            "pointer": 7,
+            "tooManyImpacted": false,
+            "criticality": 3,
+            "response": true,
+            "fingerprint": "2f08256271a9f1e6b5224444a6dd723f659fab8e"
+          },
+          {
+            "score": -0.08,
+            "pointer": 13,
+            "tooManyImpacted": false,
+            "criticality": 3,
+            "response": true,
+            "fingerprint": "08c4b8737cd36a9a09d48345800f958f828c7774"
+          },
+          {
+            "score": -0.05,
+            "pointer": 5,
+            "tooManyImpacted": false,
+            "criticality": 3,
+            "response": true,
+            "fingerprint": "a6517f05e78c4686dec466c7588178e7d11a2f06"
+          },
+          {
+            "score": -0.02,
+            "pointer": 1,
+            "tooManyImpacted": false,
+            "criticality": 3,
+            "response": true,
+            "fingerprint": "a73b84aca7f5b8f19a90fad10840b1e480ec063c"
+          }
+        ],
+        "issueCounter": 7,
+        "score": -0.68,
+        "criticality": 3,
+        "tooManyError": false
+      }
+    },
+    "subgroupIssueCounter": {
+      "parameters": {
+        "none": 0,
+        "info": 0,
+        "low": 0,
+        "medium": 0,
+        "high": 0,
+        "critical": 0
+      },
+      "responseHeader": {
+        "none": 0,
+        "info": 0,
+        "low": 0,
+        "medium": 0,
+        "high": 0,
+        "critical": 0
+      },
+      "responseDefinition": {
+        "none": 0,
+        "info": 0,
+        "low": 0,
+        "medium": 32,
+        "high": 0,
+        "critical": 0
+      },
+      "schema": {
+        "none": 0,
+        "info": 0,
+        "low": 2,
+        "medium": 38,
+        "high": 4,
+        "critical": 0
+      },
+      "paths": {
+        "none": 0,
+        "info": 0,
+        "low": 0,
+        "medium": 0,
+        "high": 0,
+        "critical": 0
+      }
+    }
+  },
+  "issuesKey": [
+    "v3-schema-request-numerical-min",
+    "v3-warning-sample-undefined",
+    "v3-response-415",
+    "v3-response-schema-undefined",
+    "v3-global-securityscheme-apikey-inheader",
+    "v3-schema-response-string-maxlength",
+    "v3-response-401",
+    "v3-response-429",
+    "v3-global-securityrequirement-apikey-inheader",
+    "v3-schema-request-string-maxlength",
+    "v3-schema-request-object-additionalproperties-true",
+    "v3-response-406",
+    "v3-schema-response-object-additionalproperties-true",
+    "v3-response-404",
+    "v3-schema-request-numerical-max",
+    "v3-response-403",
+    "v3-schema-request-array-maxitems",
+    "v3-schema-request-string-pattern",
+    "v3-schema-response-array-maxitems",
+    "v3-response-default-undefined",
+    "v3-schema-request-numerical-format"
+  ],
+  "skippedIssues": [
+    "v3-schema-response-string-pattern"
+  ],
+  "summary": {
+    "oasVersion": "3.0.3",
+    "apiVersion": "2.3.1",
+    "basepath": "",
+    "apiName": "Commerce Plus API",
+    "description": "A comprehensive e-commerce API supporting product catalog, carts, orders, and users with OAuth2 and API key authentication. Includes pagination, filtering, idempotency, and webhooks.\n",
+    "endpoints": [
+      "https://commerce.example.com/api"
+    ],
+    "pathCounter": 1,
+    "operationCounter": 5,
+    "parameterCounter": 5,
+    "requestBodyCounter": 3,
+    "schemesCounter": {
+      "https": 5
+    },
+    "requestContentType": {
+      "application/json": 3
+    },
+    "responseContentType": {
+      "application/json": 3
+    },
+    "security": [
+      [
+        "apiKeyAuth"
+      ]
+    ],
+    "securitySchemes": {
+      "apiKeyAuth": {
+        "counterInsecure": 0,
+        "counterSecure": 4,
+        "type": "apiKey",
+        "apiKeyIn": "header",
+        "apiKeyName": "X-API-Key"
+      },
+      "oauth2": {
+        "counterInsecure": 0,
+        "counterSecure": 1,
+        "type": "oauth2"
+      }
+    },
+    "componentsSchemasCounter": 4,
+    "componentsResponsesCounter": 0,
+    "componentsParametersCounter": 0,
+    "componentsExamplesCounter": 0,
+    "componentsRequestBodiesCounter": 0,
+    "componentsHeadersCounter": 0,
+    "componentsSecuritySchemesCounter": 2,
+    "componentsLinksCounter": 0,
+    "componentsCallbacksCounter": 0
+  }
+}

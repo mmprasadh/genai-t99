@@ -1,0 +1,97 @@
+{
+  "score": 15,
+  "issues": [
+    {
+      "severity": "CRITICAL",
+      "title": "No Security Schemes Defined",
+      "description": "API lacks authentication mechanisms. Add securitySchemes in components.",
+      "path": "$.components.securitySchemes"
+    },
+    {
+      "severity": "MEDIUM",
+      "title": "Missing 400 Response",
+      "description": "No bad request response for GET /hello",
+      "path": "$.paths./hello.get.responses.400"
+    },
+    {
+      "severity": "HIGH",
+      "title": "Missing 401 Response",
+      "description": "No unauthorized response for GET /hello",
+      "path": "$.paths./hello.get.responses.401"
+    },
+    {
+      "severity": "MEDIUM",
+      "title": "Missing 500 Response",
+      "description": "No server error response for GET /hello",
+      "path": "$.paths./hello.get.responses.500"
+    },
+    {
+      "severity": "LOW",
+      "title": "Missing 429 Response",
+      "description": "No rate limit response for GET /hello",
+      "path": "$.paths./hello.get.responses.429"
+    },
+    {
+      "severity": "MEDIUM",
+      "title": "Missing 400 Response",
+      "description": "No bad request response for GET /weather",
+      "path": "$.paths./weather.get.responses.400"
+    },
+    {
+      "severity": "HIGH",
+      "title": "Missing 401 Response",
+      "description": "No unauthorized response for GET /weather",
+      "path": "$.paths./weather.get.responses.401"
+    },
+    {
+      "severity": "MEDIUM",
+      "title": "Missing 500 Response",
+      "description": "No server error response for GET /weather",
+      "path": "$.paths./weather.get.responses.500"
+    },
+    {
+      "severity": "LOW",
+      "title": "Missing 429 Response",
+      "description": "No rate limit response for GET /weather",
+      "path": "$.paths./weather.get.responses.429"
+    },
+    {
+      "severity": "LOW",
+      "title": "No CORS Headers Documented",
+      "description": "Consider documenting CORS headers if API is accessed from browsers",
+      "path": "$.paths.*.*.responses.*.headers"
+    },
+    {
+      "severity": "MEDIUM",
+      "title": "No Rate Limiting Documentation",
+      "description": "API should document rate limiting headers (X-RateLimit-*)",
+      "path": "$.paths.*.*.responses.*.headers"
+    },
+    {
+      "severity": "HIGH",
+      "title": "No Data Schemas Defined",
+      "description": "No data schemas defined. Add schemas in components.",
+      "path": "$.components.schemas"
+    },
+    {
+      "severity": "LOW",
+      "title": "Missing Contact Information",
+      "description": "Add contact information for API support",
+      "path": "$.info.contact"
+    },
+    {
+      "severity": "LOW",
+      "title": "Missing License Information",
+      "description": "Add license information",
+      "path": "$.info.license"
+    }
+  ],
+  "summary": {
+    "critical": 1,
+    "high": 3,
+    "medium": 5,
+    "low": 5
+  },
+  "tool": "python-validator",
+  "version": "1.0.0"
+}

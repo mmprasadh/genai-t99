@@ -1,0 +1,693 @@
+openapi: 3.0.3
+info:
+  title: Commerce Plus API
+  version: 2.3.1
+  description: 'A comprehensive e-commerce API supporting product catalog, carts,
+    orders, and users with OAuth2 and API key authentication. Includes pagination,
+    filtering, idempotency, and webhooks.
+
+    ## Security & Compliance
+
+    - All endpoints require authentication via API Key or OAuth2. - HTTPS is mandatory
+    for all requests. - CORS is restricted to trusted origins; see documentation for
+    allowed origins. - Rate limiting is enforced (see 429 responses). - All error
+    responses follow a standard structure. - No sensitive data is exposed in examples.
+    - GDPR and PCI-DSS compliant: no cardholder or personal data in logs or examples.
+    - All operations are auditable; include `X-Request-Id` for traceability.
+
+    '
+  contact:
+    name: API Support
+    email: api-support@example.com
+servers:
+- url: https://commerce.example.com/api
+  description: Production (HTTPS only)
+tags:
+- name: Products
+  description: Product catalog operations
+- name: Carts
+  description: Shopping cart operations
+- name: Orders
+  description: Order management operations
+- name: Webhooks
+  description: Webhook endpoints
+components:
+  securitySchemes:
+    apiKeyAuth:
+      type: apiKey
+      in: header
+      name: X-API-Key
+      description: 'API Key authentication. Obtain your key from the developer portal.
+
+        '
+    oauth2:
+      type: oauth2
+      flows:
+        authorizationCode:
+          authorizationUrl: https://auth.example.com/authorize
+          tokenUrl: https://auth.example.com/token
+          scopes:
+            orders: Read and write orders
+            products: Read product catalog
+    oauth2Auth:
+      type: oauth2
+      description: OAuth2 authentication
+      flows:
+        authorizationCode:
+          authorizationUrl: https://auth.example.com/oauth/authorize
+          tokenUrl: https://auth.example.com/oauth/token
+          scopes:
+            read: Read access
+            write: Write access
+  headers:
+    X-Request-Id:
+      description: Unique request identifier for audit and traceability.
+      schema:
+        type: string
+    X-RateLimit-Limit:
+      description: The number of allowed requests in the current period.
+      schema:
+        type: integer
+    X-RateLimit-Remaining:
+      description: The number of remaining requests in the current period.
+      schema:
+        type: integer
+    X-RateLimit-Reset:
+      description: The time at which the current rate limit window resets in UTC epoch
+        seconds.
+      schema:
+        type: integer
+    Access-Control-Allow-Origin:
+      description: Allowed CORS origins.
+      schema:
+        type: string
+    Strict-Transport-Security:
+      description: Enforces HTTPS.
+      schema:
+        type: string
+    X-Content-Type-Options:
+      description: Prevents MIME sniffing.
+      schema:
+        type: string
+    X-Frame-Options:
+      description: Prevents clickjacking.
+      schema:
+        type: string
+    X-XSS-Protection:
+      description: Enables XSS filtering.
+      schema:
+        type: string
+  schemas:
+    Error:
+      type: object
+      required:
+      - code
+      - message
+      properties:
+        code:
+          type: string
+          description: Error code identifier
+          example: invalid_request
+        message:
+          type: string
+          description: Human-readable error message
+          example: The provided product ID is invalid.
+        details:
+          type: object
+          description: Optional additional error details
+          additionalProperties: true
+          example:
+            field: productId
+            issue: not_found
+        traceId:
+          type: string
+          description: Unique identifier for tracing the error
+          example: req-1234567890abcdef
+    Money:
+      type: object
+      required:
+      - currency
+      - amount
+      properties:
+        currency:
+          type: string
+          description: ISO 4217 currency code
+          minLength: 3
+          maxLength: 3
+          example: USD
+        amount:
+          type: number
+          format: float
+          minimum: 0
+          description: Amount in the specified currency
+          example: 19.99
+    Product:
+      type: object
+      required:
+      - id
+      - name
+      - price
+      properties:
+        id:
+          type: string
+          description: Unique product identifier
+          pattern: ^[a-zA-Z0-9\-_]{1,64}$
+          example: p1
+        name:
+          type: string
+          description: Product name
+          minLength: 1
+          maxLength: 128
+          example: T-Shirt
+        price:
+          $ref: '#/components/schemas/Money'
+        tags:
+          type: array
+          description: Product tags
+          items:
+            type: string
+            minLength: 1
+            maxLength: 32
+          example:
+          - clothing
+          - summer
+    CartItem:
+      type: object
+      required:
+      - productId
+      - quantity
+      properties:
+        productId:
+          type: string
+          description: Product identifier
+          pattern: ^[a-zA-Z0-9\-_]{1,64}$
+          example: p1
+        quantity:
+          type: integer
+          description: Quantity of the product
+          minimum: 1
+          maximum: 100
+          example: 2
+    Order:
+      type: object
+      required:
+      - id
+      - items
+      - total
+      - status
+      properties:
+        id:
+          type: string
+          description: Unique order identifier
+          pattern: ^[a-zA-Z0-9\-_]{1,64}$
+          example: o123
+        items:
+          type: array
+          description: List of items in the order
+          minItems: 1
+          items:
+            $ref: '#/components/schemas/CartItem'
+        total:
+          $ref: '#/components/schemas/Money'
+        status:
+          type: string
+          description: Order status
+          enum:
+          - pending
+          - paid
+          - shipped
+          - delivered
+          - cancelled
+          example: pending
+  responses:
+    UnauthorizedError:
+      description: Authentication credentials are missing or invalid.
+      headers:
+        WWW-Authenticate:
+          description: Challenge for authentication.
+          schema:
+            type: string
+        X-Request-Id:
+          $ref: '#/components/headers/X-Request-Id'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            code: unauthorized
+            message: Authentication required.
+            traceId: req-abcdef123456
+    ForbiddenError:
+      description: The authenticated user does not have permission to perform this
+        operation.
+      headers:
+        X-Request-Id:
+          $ref: '#/components/headers/X-Request-Id'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            code: forbidden
+            message: You do not have permission to access this resource.
+            traceId: req-abcdef123456
+    NotFoundError:
+      description: The requested resource was not found.
+      headers:
+        X-Request-Id:
+          $ref: '#/components/headers/X-Request-Id'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            code: not_found
+            message: The specified product was not found.
+            traceId: req-abcdef123456
+    BadRequestError:
+      description: The request was invalid or cannot be otherwise served.
+      headers:
+        X-Request-Id:
+          $ref: '#/components/headers/X-Request-Id'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            code: invalid_request
+            message: The quantity must be at least 1.
+            traceId: req-abcdef123456
+    TooManyRequestsError:
+      description: Too many requests have been made in a short period of time.
+      headers:
+        X-RateLimit-Limit:
+          $ref: '#/components/headers/X-RateLimit-Limit'
+        X-RateLimit-Remaining:
+          $ref: '#/components/headers/X-RateLimit-Remaining'
+        X-RateLimit-Reset:
+          $ref: '#/components/headers/X-RateLimit-Reset'
+        X-Request-Id:
+          $ref: '#/components/headers/X-Request-Id'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            code: rate_limited
+            message: Too many requests. Please try again later.
+            traceId: req-abcdef123456
+    InternalServerError:
+      description: An unexpected error occurred on the server.
+      headers:
+        X-Request-Id:
+          $ref: '#/components/headers/X-Request-Id'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            code: internal_error
+            message: An unexpected error occurred. Please contact support.
+            traceId: req-abcdef123456
+security:
+- apiKeyAuth: []
+- oauth2:
+  - products
+  - orders
+paths:
+  /products:
+    get:
+      tags:
+      - Products
+      summary: List products
+      description: 'Returns a paginated list of products in the catalog. Supports
+        full-text search and cursor-based pagination. Requires authentication via
+        API Key or OAuth2 with `products` scope.
+
+        '
+      operationId: listProducts
+      parameters:
+      - in: query
+        name: q
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 128
+        description: Full-text search term for product name or tags.
+        example: shirt
+      - in: query
+        name: limit
+        schema:
+          type: integer
+          default: 20
+          minimum: 1
+          maximum: 200
+        description: Maximum number of products to return per page.
+      - in: query
+        name: cursor
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 128
+        description: Cursor for pagination.
+        example: abc123
+      responses:
+        '200':
+          description: A page of products.
+          headers:
+            X-Request-Id:
+              $ref: '#/components/headers/X-Request-Id'
+            X-RateLimit-Limit:
+              $ref: '#/components/headers/X-RateLimit-Limit'
+            X-RateLimit-Remaining:
+              $ref: '#/components/headers/X-RateLimit-Remaining'
+            X-RateLimit-Reset:
+              $ref: '#/components/headers/X-RateLimit-Reset'
+            Access-Control-Allow-Origin:
+              $ref: '#/components/headers/Access-Control-Allow-Origin'
+            Strict-Transport-Security:
+              $ref: '#/components/headers/Strict-Transport-Security'
+            X-Content-Type-Options:
+              $ref: '#/components/headers/X-Content-Type-Options'
+            X-Frame-Options:
+              $ref: '#/components/headers/X-Frame-Options'
+            X-XSS-Protection:
+              $ref: '#/components/headers/X-XSS-Protection'
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - items
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Product'
+                  nextCursor:
+                    type: string
+                    nullable: true
+                    description: Cursor for the next page, or null if no more results.
+              example:
+                items:
+                - id: p1
+                  name: T-Shirt
+                  price:
+                    currency: GBP
+                    amount: 15.99
+                  tags:
+                  - clothing
+                  - summer
+                nextCursor: abc123
+        '400':
+          $ref: '#/components/responses/BadRequestError'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '403':
+          $ref: '#/components/responses/ForbiddenError'
+        '404':
+          $ref: '#/components/responses/NotFoundError'
+        '429':
+          $ref: '#/components/responses/TooManyRequestsError'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+      security:
+      - apiKeyAuth: []
+      - oauth2:
+        - products
+  /products/{id}:
+    get:
+      tags:
+      - Products
+      summary: Get product by ID
+      description: 'Retrieves the details of a single product by its unique identifier.
+        Requires authentication via API Key or OAuth2 with `products` scope.
+
+        '
+      operationId: getProduct
+      parameters:
+      - in: path
+        name: id
+        required: true
+        schema:
+          type: string
+          pattern: ^[a-zA-Z0-9\-_]{1,64}$
+        description: Unique product identifier.
+        example: p1
+      responses:
+        '200':
+          description: Product details.
+          headers:
+            X-Request-Id:
+              $ref: '#/components/headers/X-Request-Id'
+            Access-Control-Allow-Origin:
+              $ref: '#/components/headers/Access-Control-Allow-Origin'
+            Strict-Transport-Security:
+              $ref: '#/components/headers/Strict-Transport-Security'
+            X-Content-Type-Options:
+              $ref: '#/components/headers/X-Content-Type-Options'
+            X-Frame-Options:
+              $ref: '#/components/headers/X-Frame-Options'
+            X-XSS-Protection:
+              $ref: '#/components/headers/X-XSS-Protection'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Product'
+              example:
+                id: p1
+                name: T-Shirt
+                price:
+                  currency: GBP
+                  amount: 15.99
+                tags:
+                - clothing
+                - summer
+        '400':
+          $ref: '#/components/responses/BadRequestError'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '403':
+          $ref: '#/components/responses/ForbiddenError'
+        '404':
+          $ref: '#/components/responses/NotFoundError'
+        '429':
+          $ref: '#/components/responses/TooManyRequestsError'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+      security:
+      - apiKeyAuth: []
+      - oauth2:
+        - products
+  /carts/{cartId}/items:
+    post:
+      tags:
+      - Carts
+      summary: Add item to cart
+      description: 'Adds a product item to the specified cart. Requires authentication
+        via API Key or OAuth2. Validates product existence and quantity constraints.
+
+        '
+      operationId: addItem
+      parameters:
+      - in: path
+        name: cartId
+        required: true
+        schema:
+          type: string
+          pattern: ^[a-zA-Z0-9\-_]{1,64}$
+        description: Unique cart identifier.
+        example: cart-123
+      requestBody:
+        description: Item to add into the cart.
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CartItem'
+            example:
+              productId: p1
+              quantity: 2
+      responses:
+        '201':
+          description: Item added to cart.
+          headers:
+            X-Request-Id:
+              $ref: '#/components/headers/X-Request-Id'
+            Access-Control-Allow-Origin:
+              $ref: '#/components/headers/Access-Control-Allow-Origin'
+            Strict-Transport-Security:
+              $ref: '#/components/headers/Strict-Transport-Security'
+            X-Content-Type-Options:
+              $ref: '#/components/headers/X-Content-Type-Options'
+            X-Frame-Options:
+              $ref: '#/components/headers/X-Frame-Options'
+            X-XSS-Protection:
+              $ref: '#/components/headers/X-XSS-Protection'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CartItem'
+              example:
+                productId: p1
+                quantity: 2
+        '400':
+          $ref: '#/components/responses/BadRequestError'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '403':
+          $ref: '#/components/responses/ForbiddenError'
+        '404':
+          $ref: '#/components/responses/NotFoundError'
+        '429':
+          $ref: '#/components/responses/TooManyRequestsError'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+      security:
+      - apiKeyAuth: []
+      - oauth2: []
+  /orders:
+    post:
+      tags:
+      - Orders
+      summary: Create order
+      description: 'Creates a new order from the specified cart. Requires OAuth2 authentication
+        with `orders` scope. Supports idempotency via the `idempotencyKey` field.
+
+        '
+      operationId: createOrder
+      security:
+      - oauth2:
+        - orders
+      requestBody:
+        required: true
+        description: Order creation payload.
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+              - cartId
+              properties:
+                cartId:
+                  type: string
+                  description: Unique cart identifier.
+                  pattern: ^[a-zA-Z0-9\-_]{1,64}$
+                  example: cart-123
+                idempotencyKey:
+                  type: string
+                  description: Unique key to prevent duplicate orders.
+                  minLength: 8
+                  maxLength: 64
+                  example: idem-abc123
+            example:
+              cartId: cart-123
+              idempotencyKey: idem-abc123
+      responses:
+        '201':
+          description: Order created successfully.
+          headers:
+            X-Request-Id:
+              $ref: '#/components/headers/X-Request-Id'
+            Access-Control-Allow-Origin:
+              $ref: '#/components/headers/Access-Control-Allow-Origin'
+            Strict-Transport-Security:
+              $ref: '#/components/headers/Strict-Transport-Security'
+            X-Content-Type-Options:
+              $ref: '#/components/headers/X-Content-Type-Options'
+            X-Frame-Options:
+              $ref: '#/components/headers/X-Frame-Options'
+            X-XSS-Protection:
+              $ref: '#/components/headers/X-XSS-Protection'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Order'
+              example:
+                id: o123
+                items:
+                - productId: p1
+                  quantity: 2
+                total:
+                  currency: GBP
+                  amount: 31.98
+                status: pending
+        '400':
+          $ref: '#/components/responses/BadRequestError'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '403':
+          $ref: '#/components/responses/ForbiddenError'
+        '404':
+          $ref: '#/components/responses/NotFoundError'
+        '429':
+          $ref: '#/components/responses/TooManyRequestsError'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /webhooks/orders:
+    post:
+      tags:
+      - Webhooks
+      summary: Order webhook receiver
+      description: 'Receives order events via webhook. Validates payload and acknowledges
+        receipt. Requires authentication via API Key or OAuth2.
+
+        '
+      operationId: orderWebhook
+      requestBody:
+        required: true
+        description: Order event payload.
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Order'
+            example:
+              id: o123
+              items:
+              - productId: p1
+                quantity: 2
+              total:
+                currency: GBP
+                amount: 31.98
+              status: shipped
+      responses:
+        '200':
+          description: Webhook received and acknowledged.
+          headers:
+            X-Request-Id:
+              $ref: '#/components/headers/X-Request-Id'
+            Access-Control-Allow-Origin:
+              $ref: '#/components/headers/Access-Control-Allow-Origin'
+            Strict-Transport-Security:
+              $ref: '#/components/headers/Strict-Transport-Security'
+            X-Content-Type-Options:
+              $ref: '#/components/headers/X-Content-Type-Options'
+            X-Frame-Options:
+              $ref: '#/components/headers/X-Frame-Options'
+            X-XSS-Protection:
+              $ref: '#/components/headers/X-XSS-Protection'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: received
+              example:
+                status: received
+        '400':
+          $ref: '#/components/responses/BadRequestError'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '403':
+          $ref: '#/components/responses/ForbiddenError'
+        '404':
+          $ref: '#/components/responses/NotFoundError'
+        '429':
+          $ref: '#/components/responses/TooManyRequestsError'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+      security:
+      - apiKeyAuth: []
+      - oauth2: []
