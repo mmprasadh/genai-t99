@@ -1,0 +1,534 @@
+openapi: 3.0.3
+info:
+  title: Prompt Management API
+  version: 1.0.0
+  description: API for managing prompts, including creation, retrieval, updating, and deletion of prompt resources.
+servers:
+  - url: https://api.promptservice.com/v1
+security:
+  - ApiKeyAuth: []
+  - OAuth2:
+      - prompts:read
+      - prompts:write
+tags:
+  - name: Prompts
+    description: Operations related to prompt resources
+paths:
+  /prompts:
+    get:
+      tags:
+        - Prompts
+      summary: List all prompts
+      description: Retrieve a paginated list of all prompts.
+      operationId: listPrompts
+      parameters:
+        - name: limit
+          in: query
+          description: Maximum number of prompts to return
+          required: false
+          schema:
+            type: integer
+            format: int32
+            minimum: 1
+            maximum: 100
+            default: 20
+        - name: offset
+          in: query
+          description: Number of prompts to skip before starting to collect the result set
+          required: false
+          schema:
+            type: integer
+            format: int32
+            minimum: 0
+            default: 0
+      responses:
+        '200':
+          description: A paginated list of prompts
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PromptListResponse'
+              examples:
+                example:
+                  value:
+                    total: 2
+                    items:
+                      - id: prmpt_123
+                        title: Welcome Prompt
+                        content: Hello, how can I help you today?
+                        createdAt: '2024-06-01T12:00:00Z'
+                        updatedAt: '2024-06-01T12:00:00Z'
+                      - id: prmpt_456
+                        title: Goodbye Prompt
+                        content: Thank you for using our service!
+                        createdAt: '2024-06-02T09:30:00Z'
+                        updatedAt: '2024-06-02T09:30:00Z'
+        '400':
+          $ref: '#/components/responses/BadRequestError'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '403':
+          $ref: '#/components/responses/ForbiddenError'
+        '404':
+          $ref: '#/components/responses/NotFoundError'
+        '406':
+          description: Not Acceptable
+        '415':
+          description: Unsupported Media Type
+        '429':
+          description: Too Many Requests
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+      security:
+        - ApiKeyAuth: []
+        - OAuth2:
+            - prompts:read
+    post:
+      tags:
+        - Prompts
+      summary: Create a new prompt
+      description: Create a new prompt resource.
+      operationId: createPrompt
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PromptCreateRequest'
+            examples:
+              example:
+                value:
+                  title: Greeting Prompt
+                  content: Hi there! How can I assist you?
+      responses:
+        '201':
+          description: Prompt created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Prompt'
+              examples:
+                example:
+                  value:
+                    id: prmpt_789
+                    title: Greeting Prompt
+                    content: Hi there! How can I assist you?
+                    createdAt: '2024-06-03T10:00:00Z'
+                    updatedAt: '2024-06-03T10:00:00Z'
+        '400':
+          $ref: '#/components/responses/BadRequestError'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '403':
+          $ref: '#/components/responses/ForbiddenError'
+        '404':
+          $ref: '#/components/responses/NotFoundError'
+        '406':
+          description: Not Acceptable
+        '409':
+          $ref: '#/components/responses/ConflictError'
+        '415':
+          description: Unsupported Media Type
+        '429':
+          description: Too Many Requests
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+      security:
+        - ApiKeyAuth: []
+        - OAuth2:
+            - prompts:write
+  /prompts/{promptId}:
+    get:
+      tags:
+        - Prompts
+      summary: Get a prompt by ID
+      description: Retrieve a single prompt by its unique identifier.
+      operationId: getPrompt
+      parameters:
+        - name: promptId
+          in: path
+          required: true
+          description: Unique identifier for the prompt
+          schema:
+            type: string
+            pattern: '^[a-zA-Z0-9_-]+$'
+            minLength: 1
+            maxLength: 100
+      responses:
+        '200':
+          description: Prompt details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Prompt'
+              examples:
+                example:
+                  value:
+                    id: prmpt_123
+                    title: Welcome Prompt
+                    content: Hello, how can I help you today?
+                    createdAt: '2024-06-01T12:00:00Z'
+                    updatedAt: '2024-06-01T12:00:00Z'
+        '400':
+          $ref: '#/components/responses/BadRequestError'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '403':
+          $ref: '#/components/responses/ForbiddenError'
+        '404':
+          $ref: '#/components/responses/NotFoundError'
+        '406':
+          description: Not Acceptable
+        '415':
+          description: Unsupported Media Type
+        '429':
+          description: Too Many Requests
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+      security:
+        - ApiKeyAuth: []
+        - OAuth2:
+            - prompts:read
+    put:
+      tags:
+        - Prompts
+      summary: Update a prompt
+      description: Update the details of an existing prompt.
+      operationId: updatePrompt
+      parameters:
+        - name: promptId
+          in: path
+          required: true
+          description: Unique identifier for the prompt
+          schema:
+            type: string
+            pattern: '^[a-zA-Z0-9_-]+$'
+            minLength: 1
+            maxLength: 100
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PromptUpdateRequest'
+            examples:
+              example:
+                value:
+                  title: Updated Welcome Prompt
+                  content: Hello! How can I help you today?
+      responses:
+        '200':
+          description: Prompt updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Prompt'
+              examples:
+                example:
+                  value:
+                    id: prmpt_123
+                    title: Updated Welcome Prompt
+                    content: Hello! How can I help you today?
+                    createdAt: '2024-06-01T12:00:00Z'
+                    updatedAt: '2024-06-04T08:00:00Z'
+        '400':
+          $ref: '#/components/responses/BadRequestError'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '403':
+          $ref: '#/components/responses/ForbiddenError'
+        '404':
+          $ref: '#/components/responses/NotFoundError'
+        '406':
+          description: Not Acceptable
+        '409':
+          $ref: '#/components/responses/ConflictError'
+        '415':
+          description: Unsupported Media Type
+        '429':
+          description: Too Many Requests
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+      security:
+        - ApiKeyAuth: []
+        - OAuth2:
+            - prompts:write
+    delete:
+      tags:
+        - Prompts
+      summary: Delete a prompt
+      description: Delete a prompt by its unique identifier.
+      operationId: deletePrompt
+      parameters:
+        - name: promptId
+          in: path
+          required: true
+          description: Unique identifier for the prompt
+          schema:
+            type: string
+            pattern: '^[a-zA-Z0-9_-]+$'
+            minLength: 1
+            maxLength: 100
+      responses:
+        '204':
+          description: Prompt deleted successfully
+        '400':
+          $ref: '#/components/responses/BadRequestError'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '403':
+          $ref: '#/components/responses/ForbiddenError'
+        '404':
+          $ref: '#/components/responses/NotFoundError'
+        '406':
+          description: Not Acceptable
+        '415':
+          description: Unsupported Media Type
+        '429':
+          description: Too Many Requests
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+      security:
+        - ApiKeyAuth: []
+        - OAuth2:
+            - prompts:write
+components:
+  securitySchemes:
+    ApiKeyAuth:
+      type: apiKey
+      in: header
+      name: X-API-Key
+      description: API Key authentication
+    OAuth2:
+      type: oauth2
+      flows:
+        authorizationCode:
+          authorizationUrl: https://auth.promptservice.com/oauth/authorize
+          tokenUrl: https://auth.promptservice.com/oauth/token
+          scopes:
+            prompts:read: Read access to prompts
+            prompts:write: Write access to prompts
+  schemas:
+    Prompt:
+      type: object
+      description: A prompt resource
+      properties:
+        id:
+          type: string
+          description: Unique identifier for the prompt
+          pattern: '^[a-zA-Z0-9_-]+$'
+          minLength: 1
+          maxLength: 100
+          example: prmpt_123
+        title:
+          type: string
+          description: Title of the prompt
+          pattern: '^[\w\s\-\.,!?()]+$'
+          minLength: 1
+          maxLength: 200
+          example: Welcome Prompt
+        content:
+          type: string
+          description: Content of the prompt
+          pattern: '^[\w\s\-\.,!?()\n\r]+$'
+          minLength: 1
+          maxLength: 5000
+          example: Hello, how can I help you today?
+        createdAt:
+          type: string
+          format: date-time
+          description: Timestamp when the prompt was created
+          pattern: ^[0-9]{4}-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12][0-9]|3[01])T(?:[01][0-9]|2[0-3]):[0-5][0-9]:(?:[0-5][0-9]|60)(?:\.[0-9]{1,15})?(?:Z|[+\-](?:[01][0-9]|2[0-3]):[0-5][0-9])$
+          example: 2024-06-01T12:00:00Z
+          minLength: 20
+          maxLength: 38
+          x-42c-format: o:date-time        updatedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the prompt was last updated
+          pattern: ^[0-9]{4}-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12][0-9]|3[01])T(?:[01][0-9]|2[0-3]):[0-5][0-9]:(?:[0-5][0-9]|60)(?:\.[0-9]{1,15})?(?:Z|[+\-](?:[01][0-9]|2[0-3]):[0-5][0-9])$
+          example: 2024-06-01T12:00:00Z
+          minLength: 20
+          maxLength: 38
+          x-42c-format: o:date-time      required:
+        - id
+        - title
+        - content
+        - createdAt
+        - updatedAt
+      additionalProperties: false
+    PromptCreateRequest:
+      type: object
+      description: Request body for creating a prompt
+      properties:
+        title:
+          type: string
+          description: Title of the prompt
+          pattern: '^[\w\s\-\.,!?()]+$'
+          minLength: 1
+          maxLength: 200
+          example: Greeting Prompt
+        content:
+          type: string
+          description: Content of the prompt
+          pattern: '^[\w\s\-\.,!?()\n\r]+$'
+          minLength: 1
+          maxLength: 5000
+          example: Hi there! How can I assist you?
+      required:
+        - title
+        - content
+      additionalProperties: false
+    PromptUpdateRequest:
+      type: object
+      description: Request body for updating a prompt
+      properties:
+        title:
+          type: string
+          description: Updated title of the prompt
+          pattern: '^[\w\s\-\.,!?()]+$'
+          minLength: 1
+          maxLength: 200
+          example: Updated Welcome Prompt
+        content:
+          type: string
+          description: Updated content of the prompt
+          pattern: '^[\w\s\-\.,!?()\n\r]+$'
+          minLength: 1
+          maxLength: 5000
+          example: Hello! How can I help you today?
+      required:
+        - title
+        - content
+      additionalProperties: false
+    PromptListResponse:
+      type: object
+      description: Paginated list of prompts
+      properties:
+        total:
+          type: integer
+          format: int32
+          description: Total number of prompts available
+          example: 2
+        items:
+          type: array
+          description: List of prompt objects
+          maxItems: 100
+          items:
+            $ref: '#/components/schemas/Prompt'
+      required:
+        - total
+        - items
+      additionalProperties: false
+    Error:
+      type: object
+      description: Error response schema
+      properties:
+        code:
+          type: string
+          description: Error code identifier
+          pattern: '^[a-z_]+$'
+          minLength: 1
+          maxLength: 50
+          example: bad_request
+        message:
+          type: string
+          description: Human-readable error message
+          pattern: '^[\w\s\-\.,!?()]+$'
+          minLength: 1
+          maxLength: 500
+          example: Invalid request parameters.
+        details:
+          type: array
+          description: Additional error details
+          maxItems: 20
+          items:
+            type: string
+            pattern: '^[\w\s\-\.,!?()]+$'
+            minLength: 1
+            maxLength: 200
+          example:
+            - The 'title' field is required.
+      required:
+        - code
+        - message
+      additionalProperties: false
+  responses:
+    BadRequestError:
+      description: Bad request due to invalid parameters
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          examples:
+            example:
+              value:
+                code: bad_request
+                message: Invalid request parameters.
+                details:
+                  - The 'title' field is required.
+    UnauthorizedError:
+      description: Authentication credentials are missing or invalid
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          examples:
+            example:
+              value:
+                code: unauthorized
+                message: Authentication required.
+                details:
+                  - Missing or invalid API key.
+    ForbiddenError:
+      description: The authenticated user does not have permission to perform this action
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          examples:
+            example:
+              value:
+                code: forbidden
+                message: You do not have permission to access this resource.
+                details:
+                  - Insufficient OAuth2 scope.
+    NotFoundError:
+      description: The requested resource was not found
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          examples:
+            example:
+              value:
+                code: not_found
+                message: The requested prompt was not found.
+                details:
+                  - No prompt found with the given ID.
+    ConflictError:
+      description: Conflict with the current state of the resource
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          examples:
+            example:
+              value:
+                code: conflict
+                message: A prompt with this title already exists.
+                details:
+                  - Duplicate prompt title.
+    InternalServerError:
+      description: An unexpected error occurred on the server
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          examples:
+            example:
+              value:
+                code: internal_server_error
+                message: An unexpected error occurred.
+                details:
+                  - Please try again later.

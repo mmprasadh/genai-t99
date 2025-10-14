@@ -1,0 +1,1477 @@
+openapi: 3.0.3
+info:
+  title: Energy Trading API
+  version: '1.0.0'
+  description: API for managing energy trading operations, traders, trade prices, trade dates, and business units.
+servers:
+  - url: https://api.example.corp/mw/v1
+security:
+  - ApiKeyAuth: []
+  - OAuth2:
+      - trading:read
+      - trading:write
+paths:
+  /traders:
+    get:
+      summary: List traders
+      operationId: listTraders
+      security:
+        - ApiKeyAuth: []
+        - OAuth2: [trading:read]
+      parameters:
+        - name: page
+          in: query
+          description: Page number
+          required: false
+          schema:
+            type: integer
+            format: int32
+            minimum: 1
+        - name: pageSize
+          in: query
+          description: Page size
+          required: false
+          schema:
+            type: integer
+            format: int32
+            minimum: 1
+            maximum: 100
+        - name: name
+          in: query
+          description: Filter by trader name (partial match)
+          required: false
+          schema:
+            type: string
+            pattern: '^[A-Za-z0-9 ]+$'
+            maxLength: 100
+        - name: businessUnitId
+          in: query
+          description: Filter by business unit ID
+          required: false
+          schema:
+            type: string
+            pattern: '^[A-Za-z0-9\-]+$'
+            maxLength: 36
+      responses:
+        '200':
+          description: List of traders
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TraderListResponse'
+              examples:
+                default:
+                  value:
+                    total: 1
+                    items:
+                      - id: "trader-123"
+                        name: "Alice Energy"
+                        email: "alice@energy.com"
+                        businessUnitId: "bu-001"
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+    post:
+      summary: Create trader
+      operationId: createTrader
+      security:
+        - ApiKeyAuth: []
+        - OAuth2: [trading:write]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TraderCreate'
+            examples:
+              default:
+                value:
+                  name: "Alice Energy"
+                  email: "alice@energy.com"
+                  businessUnitId: "bu-001"
+      responses:
+        '201':
+          description: Trader created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Trader'
+              examples:
+                default:
+                  value:
+                    id: "trader-123"
+                    name: "Alice Energy"
+                    email: "alice@energy.com"
+                    businessUnitId: "bu-001"
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /traders/{traderId}:
+    get:
+      summary: Get trader by ID
+      operationId: getTrader
+      security:
+        - ApiKeyAuth: []
+        - OAuth2: [trading:read]
+      parameters:
+        - name: traderId
+          in: path
+          required: true
+          description: Trader ID
+          schema:
+            type: string
+            pattern: '^[A-Za-z0-9\-]+$'
+            maxLength: 36
+      responses:
+        '200':
+          description: Trader details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Trader'
+              examples:
+                default:
+                  value:
+                    id: "trader-123"
+                    name: "Alice Energy"
+                    email: "alice@energy.com"
+                    businessUnitId: "bu-001"
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+    put:
+      summary: Update trader
+      operationId: updateTrader
+      security:
+        - ApiKeyAuth: []
+        - OAuth2: [trading:write]
+      parameters:
+        - name: traderId
+          in: path
+          required: true
+          description: Trader ID
+          schema:
+            type: string
+            pattern: '^[A-Za-z0-9\-]+$'
+            maxLength: 36
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TraderUpdate'
+            examples:
+              default:
+                value:
+                  name: "Alice Energy Updated"
+                  email: "alice@energy.com"
+                  businessUnitId: "bu-001"
+      responses:
+        '200':
+          description: Trader updated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Trader'
+              examples:
+                default:
+                  value:
+                    id: "trader-123"
+                    name: "Alice Energy Updated"
+                    email: "alice@energy.com"
+                    businessUnitId: "bu-001"
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+    delete:
+      summary: Delete trader
+      operationId: deleteTrader
+      security:
+        - ApiKeyAuth: []
+        - OAuth2: [trading:write]
+      parameters:
+        - name: traderId
+          in: path
+          required: true
+          description: Trader ID
+          schema:
+            type: string
+            pattern: '^[A-Za-z0-9\-]+$'
+            maxLength: 36
+      responses:
+        '204':
+          description: Trader deleted
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /trade-prices:
+    get:
+      summary: List trade prices
+      operationId: listTradePrices
+      security:
+        - ApiKeyAuth: []
+        - OAuth2: [trading:read]
+      parameters:
+        - name: page
+          in: query
+          description: Page number
+          required: false
+          schema:
+            type: integer
+            format: int32
+            minimum: 1
+        - name: pageSize
+          in: query
+          description: Page size
+          required: false
+          schema:
+            type: integer
+            format: int32
+            minimum: 1
+            maximum: 100
+        - name: traderId
+          in: query
+          description: Filter by trader ID
+          required: false
+          schema:
+            type: string
+            pattern: '^[A-Za-z0-9\-]+$'
+            maxLength: 36
+        - name: businessUnitId
+          in: query
+          description: Filter by business unit ID
+          required: false
+          schema:
+            type: string
+            pattern: '^[A-Za-z0-9\-]+$'
+            maxLength: 36
+      responses:
+        '200':
+          description: List of trade prices
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TradePriceListResponse'
+              examples:
+                default:
+                  value:
+                    total: 1
+                    items:
+                      - id: "tp-001"
+                        price: 100.5
+                        currency: "USD"
+                        traderId: "trader-123"
+                        tradeDateId: "td-001"
+                        businessUnitId: "bu-001"
+                        status: "PENDING"
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+    post:
+      summary: Create trade price
+      operationId: createTradePrice
+      security:
+        - ApiKeyAuth: []
+        - OAuth2: [trading:write]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TradePriceCreate'
+            examples:
+              default:
+                value:
+                  price: 100.5
+                  currency: "USD"
+                  traderId: "trader-123"
+                  tradeDateId: "td-001"
+                  businessUnitId: "bu-001"
+      responses:
+        '201':
+          description: Trade price created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TradePrice'
+              examples:
+                default:
+                  value:
+                    id: "tp-001"
+                    price: 100.5
+                    currency: "USD"
+                    traderId: "trader-123"
+                    tradeDateId: "td-001"
+                    businessUnitId: "bu-001"
+                    status: "PENDING"
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /trade-prices/{tradePriceId}:
+    get:
+      summary: Get trade price by ID
+      operationId: getTradePrice
+      security:
+        - ApiKeyAuth: []
+        - OAuth2: [trading:read]
+      parameters:
+        - name: tradePriceId
+          in: path
+          required: true
+          description: Trade price ID
+          schema:
+            type: string
+            pattern: '^[A-Za-z0-9\-]+$'
+            maxLength: 36
+      responses:
+        '200':
+          description: Trade price details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TradePrice'
+              examples:
+                default:
+                  value:
+                    id: "tp-001"
+                    price: 100.5
+                    currency: "USD"
+                    traderId: "trader-123"
+                    tradeDateId: "td-001"
+                    businessUnitId: "bu-001"
+                    status: "PENDING"
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+    put:
+      summary: Update trade price
+      operationId: updateTradePrice
+      security:
+        - ApiKeyAuth: []
+        - OAuth2: [trading:write]
+      parameters:
+        - name: tradePriceId
+          in: path
+          required: true
+          description: Trade price ID
+          schema:
+            type: string
+            pattern: '^[A-Za-z0-9\-]+$'
+            maxLength: 36
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TradePriceUpdate'
+            examples:
+              default:
+                value:
+                  price: 101.0
+                  currency: "USD"
+                  traderId: "trader-123"
+                  tradeDateId: "td-001"
+                  businessUnitId: "bu-001"
+                  status: "PENDING"
+      responses:
+        '200':
+          description: Trade price updated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TradePrice'
+              examples:
+                default:
+                  value:
+                    id: "tp-001"
+                    price: 101.0
+                    currency: "USD"
+                    traderId: "trader-123"
+                    tradeDateId: "td-001"
+                    businessUnitId: "bu-001"
+                    status: "PENDING"
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+    delete:
+      summary: Delete trade price
+      operationId: deleteTradePrice
+      security:
+        - ApiKeyAuth: []
+        - OAuth2: [trading:write]
+      parameters:
+        - name: tradePriceId
+          in: path
+          required: true
+          description: Trade price ID
+          schema:
+            type: string
+            pattern: '^[A-Za-z0-9\-]+$'
+            maxLength: 36
+      responses:
+        '204':
+          description: Trade price deleted
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /trade-prices/{tradePriceId}/approve:
+    post:
+      summary: Approve trade price
+      operationId: approveTradePrice
+      security:
+        - ApiKeyAuth: []
+        - OAuth2: [trading:write]
+      parameters:
+        - name: tradePriceId
+          in: path
+          required: true
+          description: Trade price ID
+          schema:
+            type: string
+            pattern: '^[A-Za-z0-9\-]+$'
+            maxLength: 36
+      responses:
+        '200':
+          description: Trade price approved
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TradePrice'
+              examples:
+                default:
+                  value:
+                    id: "tp-001"
+                    price: 100.5
+                    currency: "USD"
+                    traderId: "trader-123"
+                    tradeDateId: "td-001"
+                    businessUnitId: "bu-001"
+                    status: "APPROVED"
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /trade-prices/{tradePriceId}/cancel:
+    post:
+      summary: Cancel trade price
+      operationId: cancelTradePrice
+      security:
+        - ApiKeyAuth: []
+        - OAuth2: [trading:write]
+      parameters:
+        - name: tradePriceId
+          in: path
+          required: true
+          description: Trade price ID
+          schema:
+            type: string
+            pattern: '^[A-Za-z0-9\-]+$'
+            maxLength: 36
+      responses:
+        '200':
+          description: Trade price cancelled
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TradePrice'
+              examples:
+                default:
+                  value:
+                    id: "tp-001"
+                    price: 100.5
+                    currency: "USD"
+                    traderId: "trader-123"
+                    tradeDateId: "td-001"
+                    businessUnitId: "bu-001"
+                    status: "CANCELLED"
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /trade-dates:
+    get:
+      summary: List trade dates
+      operationId: listTradeDates
+      security:
+        - ApiKeyAuth: []
+        - OAuth2: [trading:read]
+      parameters:
+        - name: page
+          in: query
+          description: Page number
+          required: false
+          schema:
+            type: integer
+            format: int32
+            minimum: 1
+        - name: pageSize
+          in: query
+          description: Page size
+          required: false
+          schema:
+            type: integer
+            format: int32
+            minimum: 1
+            maximum: 100
+        - name: date
+          in: query
+          description: Filter by date (YYYY-MM-DD)
+          required: false
+          schema:
+            type: string
+            pattern: '^\d{4}-\d{2}-\d{2}$'
+            maxLength: 10
+      responses:
+        '200':
+          description: List of trade dates
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TradeDateListResponse'
+              examples:
+                default:
+                  value:
+                    total: 1
+                    items:
+                      - id: "td-001"
+                        date: "2024-06-01"
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+    post:
+      summary: Create trade date
+      operationId: createTradeDate
+      security:
+        - ApiKeyAuth: []
+        - OAuth2: [trading:write]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TradeDateCreate'
+            examples:
+              default:
+                value:
+                  date: "2024-06-01"
+      responses:
+        '201':
+          description: Trade date created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TradeDate'
+              examples:
+                default:
+                  value:
+                    id: "td-001"
+                    date: "2024-06-01"
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /trade-dates/{tradeDateId}:
+    get:
+      summary: Get trade date by ID
+      operationId: getTradeDate
+      security:
+        - ApiKeyAuth: []
+        - OAuth2: [trading:read]
+      parameters:
+        - name: tradeDateId
+          in: path
+          required: true
+          description: Trade date ID
+          schema:
+            type: string
+            pattern: '^[A-Za-z0-9\-]+$'
+            maxLength: 36
+      responses:
+        '200':
+          description: Trade date details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TradeDate'
+              examples:
+                default:
+                  value:
+                    id: "td-001"
+                    date: "2024-06-01"
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+    put:
+      summary: Update trade date
+      operationId: updateTradeDate
+      security:
+        - ApiKeyAuth: []
+        - OAuth2: [trading:write]
+      parameters:
+        - name: tradeDateId
+          in: path
+          required: true
+          description: Trade date ID
+          schema:
+            type: string
+            pattern: '^[A-Za-z0-9\-]+$'
+            maxLength: 36
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TradeDateUpdate'
+            examples:
+              default:
+                value:
+                  date: "2024-06-02"
+      responses:
+        '200':
+          description: Trade date updated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TradeDate'
+              examples:
+                default:
+                  value:
+                    id: "td-001"
+                    date: "2024-06-02"
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+    delete:
+      summary: Delete trade date
+      operationId: deleteTradeDate
+      security:
+        - ApiKeyAuth: []
+        - OAuth2: [trading:write]
+      parameters:
+        - name: tradeDateId
+          in: path
+          required: true
+          description: Trade date ID
+          schema:
+            type: string
+            pattern: '^[A-Za-z0-9\-]+$'
+            maxLength: 36
+      responses:
+        '204':
+          description: Trade date deleted
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /business-units:
+    get:
+      summary: List business units
+      operationId: listBusinessUnits
+      security:
+        - ApiKeyAuth: []
+        - OAuth2: [trading:read]
+      parameters:
+        - name: page
+          in: query
+          description: Page number
+          required: false
+          schema:
+            type: integer
+            format: int32
+            minimum: 1
+        - name: pageSize
+          in: query
+          description: Page size
+          required: false
+          schema:
+            type: integer
+            format: int32
+            minimum: 1
+            maximum: 100
+        - name: name
+          in: query
+          description: Filter by business unit name (partial match)
+          required: false
+          schema:
+            type: string
+            pattern: '^[A-Za-z0-9 ]+$'
+            maxLength: 100
+      responses:
+        '200':
+          description: List of business units
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BusinessUnitListResponse'
+              examples:
+                default:
+                  value:
+                    total: 1
+                    items:
+                      - id: "bu-001"
+                        name: "Trading Desk"
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+    post:
+      summary: Create business unit
+      operationId: createBusinessUnit
+      security:
+        - ApiKeyAuth: []
+        - OAuth2: [trading:write]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BusinessUnitCreate'
+            examples:
+              default:
+                value:
+                  name: "Trading Desk"
+      responses:
+        '201':
+          description: Business unit created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BusinessUnit'
+              examples:
+                default:
+                  value:
+                    id: "bu-001"
+                    name: "Trading Desk"
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /business-units/{businessUnitId}:
+    get:
+      summary: Get business unit by ID
+      operationId: getBusinessUnit
+      security:
+        - ApiKeyAuth: []
+        - OAuth2: [trading:read]
+      parameters:
+        - name: businessUnitId
+          in: path
+          required: true
+          description: Business unit ID
+          schema:
+            type: string
+            pattern: '^[A-Za-z0-9\-]+$'
+            maxLength: 36
+      responses:
+        '200':
+          description: Business unit details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BusinessUnit'
+              examples:
+                default:
+                  value:
+                    id: "bu-001"
+                    name: "Trading Desk"
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+    put:
+      summary: Update business unit
+      operationId: updateBusinessUnit
+      security:
+        - ApiKeyAuth: []
+        - OAuth2: [trading:write]
+      parameters:
+        - name: businessUnitId
+          in: path
+          required: true
+          description: Business unit ID
+          schema:
+            type: string
+            pattern: '^[A-Za-z0-9\-]+$'
+            maxLength: 36
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BusinessUnitUpdate'
+            examples:
+              default:
+                value:
+                  name: "Trading Desk Updated"
+      responses:
+        '200':
+          description: Business unit updated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BusinessUnit'
+              examples:
+                default:
+                  value:
+                    id: "bu-001"
+                    name: "Trading Desk Updated"
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+    delete:
+      summary: Delete business unit
+      operationId: deleteBusinessUnit
+      security:
+        - ApiKeyAuth: []
+        - OAuth2: [trading:write]
+      parameters:
+        - name: businessUnitId
+          in: path
+          required: true
+          description: Business unit ID
+          schema:
+            type: string
+            pattern: '^[A-Za-z0-9\-]+$'
+            maxLength: 36
+      responses:
+        '204':
+          description: Business unit deleted
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+components:
+  securitySchemes:
+    ApiKeyAuth:
+      type: apiKey
+      in: header
+      name: Ocp-Apim-Subscription-Key
+    OAuth2:
+      type: oauth2
+      flows:
+        clientCredentials:
+          tokenUrl: https://auth.example.corp/oauth2/token
+          scopes:
+            trading:read: Read trading data
+            trading:write: Write trading data
+  schemas:
+    Trader:
+      type: object
+      additionalProperties: false
+      properties:
+        id:
+          type: string
+          pattern: '^[A-Za-z0-9\-]+$'
+          maxLength: 36
+        name:
+          type: string
+          pattern: '^[A-Za-z0-9 ]+$'
+          maxLength: 100
+        email:
+          type: string
+          pattern: '^[^@]+@[^@]+\.[^@]+$'
+          maxLength: 100
+        businessUnitId:
+          type: string
+          pattern: '^[A-Za-z0-9\-]+$'
+          maxLength: 36
+      required:
+        - id
+        - name
+        - email
+        - businessUnitId
+    TraderCreate:
+      type: object
+      additionalProperties: false
+      properties:
+        name:
+          type: string
+          pattern: '^[A-Za-z0-9 ]+$'
+          maxLength: 100
+        email:
+          type: string
+          pattern: '^[^@]+@[^@]+\.[^@]+$'
+          maxLength: 100
+        businessUnitId:
+          type: string
+          pattern: '^[A-Za-z0-9\-]+$'
+          maxLength: 36
+      required:
+        - name
+        - email
+        - businessUnitId
+    TraderUpdate:
+      type: object
+      additionalProperties: false
+      properties:
+        name:
+          type: string
+          pattern: '^[A-Za-z0-9 ]+$'
+          maxLength: 100
+        email:
+          type: string
+          pattern: '^[^@]+@[^@]+\.[^@]+$'
+          maxLength: 100
+        businessUnitId:
+          type: string
+          pattern: '^[A-Za-z0-9\-]+$'
+          maxLength: 36
+      required:
+        - name
+        - email
+        - businessUnitId
+    TraderListResponse:
+      type: object
+      additionalProperties: false
+      properties:
+        total:
+          type: integer
+          format: int32
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/Trader'
+      required:
+        - total
+        - items
+    TradePrice:
+      type: object
+      additionalProperties: false
+      properties:
+        id:
+          type: string
+          pattern: '^[A-Za-z0-9\-]+$'
+          maxLength: 36
+        price:
+          type: number
+          format: float
+        currency:
+          type: string
+          pattern: '^[A-Z]{3}$'
+          maxLength: 3
+        traderId:
+          type: string
+          pattern: '^[A-Za-z0-9\-]+$'
+          maxLength: 36
+        tradeDateId:
+          type: string
+          pattern: '^[A-Za-z0-9\-]+$'
+          maxLength: 36
+        businessUnitId:
+          type: string
+          pattern: '^[A-Za-z0-9\-]+$'
+          maxLength: 36
+        status:
+          type: string
+          enum:
+            - PENDING
+            - APPROVED
+            - CANCELLED
+          maxLength: 10
+      required:
+        - id
+        - price
+        - currency
+        - traderId
+        - tradeDateId
+        - businessUnitId
+        - status
+    TradePriceCreate:
+      type: object
+      additionalProperties: false
+      properties:
+        price:
+          type: number
+          format: float
+        currency:
+          type: string
+          pattern: '^[A-Z]{3}$'
+          maxLength: 3
+        traderId:
+          type: string
+          pattern: '^[A-Za-z0-9\-]+$'
+          maxLength: 36
+        tradeDateId:
+          type: string
+          pattern: '^[A-Za-z0-9\-]+$'
+          maxLength: 36
+        businessUnitId:
+          type: string
+          pattern: '^[A-Za-z0-9\-]+$'
+          maxLength: 36
+      required:
+        - price
+        - currency
+        - traderId
+        - tradeDateId
+        - businessUnitId
+    TradePriceUpdate:
+      type: object
+      additionalProperties: false
+      properties:
+        price:
+          type: number
+          format: float
+        currency:
+          type: string
+          pattern: '^[A-Z]{3}$'
+          maxLength: 3
+        traderId:
+          type: string
+          pattern: '^[A-Za-z0-9\-]+$'
+          maxLength: 36
+        tradeDateId:
+          type: string
+          pattern: '^[A-Za-z0-9\-]+$'
+          maxLength: 36
+        businessUnitId:
+          type: string
+          pattern: '^[A-Za-z0-9\-]+$'
+          maxLength: 36
+        status:
+          type: string
+          enum:
+            - PENDING
+            - APPROVED
+            - CANCELLED
+          maxLength: 10
+      required:
+        - price
+        - currency
+        - traderId
+        - tradeDateId
+        - businessUnitId
+        - status
+    TradePriceListResponse:
+      type: object
+      additionalProperties: false
+      properties:
+        total:
+          type: integer
+          format: int32
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/TradePrice'
+      required:
+        - total
+        - items
+    TradeDate:
+      type: object
+      additionalProperties: false
+      properties:
+        id:
+          type: string
+          pattern: '^[A-Za-z0-9\-]+$'
+          maxLength: 36
+        date:
+          type: string
+          pattern: '^\d{4}-\d{2}-\d{2}$'
+          maxLength: 10
+      required:
+        - id
+        - date
+    TradeDateCreate:
+      type: object
+      additionalProperties: false
+      properties:
+        date:
+          type: string
+          pattern: '^\d{4}-\d{2}-\d{2}$'
+          maxLength: 10
+      required:
+        - date
+    TradeDateUpdate:
+      type: object
+      additionalProperties: false
+      properties:
+        date:
+          type: string
+          pattern: '^\d{4}-\d{2}-\d{2}$'
+          maxLength: 10
+      required:
+        - date
+    TradeDateListResponse:
+      type: object
+      additionalProperties: false
+      properties:
+        total:
+          type: integer
+          format: int32
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/TradeDate'
+      required:
+        - total
+        - items
+    BusinessUnit:
+      type: object
+      additionalProperties: false
+      properties:
+        id:
+          type: string
+          pattern: '^[A-Za-z0-9\-]+$'
+          maxLength: 36
+        name:
+          type: string
+          pattern: '^[A-Za-z0-9 ]+$'
+          maxLength: 100
+      required:
+        - id
+        - name
+    BusinessUnitCreate:
+      type: object
+      additionalProperties: false
+      properties:
+        name:
+          type: string
+          pattern: '^[A-Za-z0-9 ]+$'
+          maxLength: 100
+      required:
+        - name
+    BusinessUnitUpdate:
+      type: object
+      additionalProperties: false
+      properties:
+        name:
+          type: string
+          pattern: '^[A-Za-z0-9 ]+$'
+          maxLength: 100
+      required:
+        - name
+    BusinessUnitListResponse:
+      type: object
+      additionalProperties: false
+      properties:
+        total:
+          type: integer
+          format: int32
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/BusinessUnit'
+      required:
+        - total
+        - items
+    Error:
+      type: object
+      additionalProperties: false
+      properties:
+        code:
+          type: string
+          pattern: '^[A-Z0-9_]+$'
+          maxLength: 50
+        message:
+          type: string
+          maxLength: 500
+      required:
+        - code
+        - message
+  responses:
+    BadRequest:
+      description: Bad request
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          examples:
+            default:
+              value:
+                code: "BAD_REQUEST"
+                message: "Invalid request parameters."
+    Unauthorized:
+      description: Unauthorized
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          examples:
+            default:
+              value:
+                code: "UNAUTHORIZED"
+                message: "Authentication required."
+    Forbidden:
+      description: Forbidden
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          examples:
+            default:
+              value:
+                code: "FORBIDDEN"
+                message: "You do not have permission to perform this action."
+    NotFound:
+      description: Not found
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          examples:
+            default:
+              value:
+                code: "NOT_FOUND"
+                message: "Resource not found."
+    Conflict:
+      description: Conflict
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          examples:
+            default:
+              value:
+                code: "CONFLICT"
+                message: "Resource conflict."
+    UnprocessableEntity:
+      description: Unprocessable entity
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          examples:
+            default:
+              value:
+                code: "UNPROCESSABLE_ENTITY"
+                message: "Validation failed."
+    TooManyRequests:
+      description: Too many requests
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          examples:
+            default:
+              value:
+                code: "TOO_MANY_REQUESTS"
+                message: "Rate limit exceeded."
+    InternalServerError:
+      description: Internal server error
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          examples:
+            default:
+              value:
+                code: "INTERNAL_SERVER_ERROR"
+                message: "An unexpected error occurred."
